@@ -4,6 +4,7 @@ import { db } from '../prisma/db';
 import { requestQuerySchema, slugSchema, idSchema } from '../schemas/requests.schema';
 import { getIo } from '../lib/socket';
 import { sanitizeHeaders } from '../helpers/removeHeaders.helper';
+import { buildWebhookUrl } from '../helpers/generateWebhookSlug.helper';
 
 export const createRequest = async (req: Request, res: Response) => {
   try {
@@ -106,6 +107,7 @@ export const getRequests = async (req: authRequest, res: Response) => {
 
     return res.status(200).json({
       data: endpointRequests,
+      fullUrl: buildWebhookUrl(endpoint.slug),
       page,
       total,
       limit,
