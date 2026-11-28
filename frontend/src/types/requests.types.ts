@@ -28,6 +28,7 @@ export interface WebhookRequestHeaders {
 
 export interface WebhookRequests {
   data: WebhookRequest[];
+  fullUrl: string;
   total: number;
   limit: number;
   page: number;
