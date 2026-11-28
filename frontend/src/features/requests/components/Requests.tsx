@@ -50,6 +50,7 @@ const Requests = ({ id }: { id: string | null }) => {
             receivedAt: request.receivedAt,
           }}
           allData={allData}
+          requestsUrl={requests?.fullUrl}
           setToast={setToast}
         />
       ))}

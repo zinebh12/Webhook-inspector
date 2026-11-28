@@ -7,14 +7,17 @@ import JsonFormatting from "./JsonFormatting";
 import { copyToClipboard } from "@/utils/copyToClipboard";
 import { WebhookRequest } from "@/types/requests.types";
 import { ToastVariant } from "./Toast";
+import ReplayBtn from "@/features/replay/components/ReplayBtn";
 
 const RequestData = ({
   allData,
   request,
+  requestsUrl,
   setToast,
 }: {
   allData: WebhookRequest[] | undefined;
   request: Record<string, string>;
+  requestsUrl: string | undefined;
   setToast: React.Dispatch<
     React.SetStateAction<
       | {
@@ -60,25 +63,28 @@ const RequestData = ({
             headerObject={JSON.parse(request.headers)}
             bodyObject={JSON.parse(request.body)}
           />
-          <button className="cursor-pointer bg-button-disabled hover:bg-button-primary-hover text-text-secondary hover:text-text-primary px-2 py-2 rounded-md flex items-center gap-1">
-            <FontAwesomeIcon icon={faCopy} />
-            <span
-              className="text-sm font-mono"
-              onClick={() => {
-                copyToClipboard(
-                  JSON.stringify(allData, null, 2),
-                  {
-                    title: "Webhook copied!",
-                    message: "Your webhook was successfully copied.",
-                    variant: "success",
-                  },
-                  setToast,
-                );
-              }}
-            >
-              Copy request
-            </span>
-          </button>
+          <div className="flex items-center justify-between space-x-4">
+            <button className="cursor-pointer bg-button-disabled hover:bg-button-primary-hover text-text-secondary hover:text-text-primary px-2 py-2 rounded-md flex items-center gap-1">
+              <FontAwesomeIcon icon={faCopy} />
+              <span
+                className="text-sm font-mono"
+                onClick={() => {
+                  copyToClipboard(
+                    JSON.stringify(allData, null, 2),
+                    {
+                      title: "Webhook copied!",
+                      message: "Your webhook was successfully copied.",
+                      variant: "success",
+                    },
+                    setToast,
+                  );
+                }}
+              >
+                Copy request
+              </span>
+            </button>
+            <ReplayBtn requestId={request.id} url={requestsUrl} />
+          </div>
         </>
       )}
     </div>
