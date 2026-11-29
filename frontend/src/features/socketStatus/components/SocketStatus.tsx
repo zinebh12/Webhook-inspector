@@ -6,7 +6,7 @@ const SocketStatus = () => {
   const { isConnected, connectionError } = useSocketStatus();
 
   return (
-    <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 backdrop-blur-md">
+    <div className="flex items-center gap-2.5 rounded-full md:border border-white/10 md:bg-white/4 md:px-3 md:py-2 backdrop-blur-md">
       <span className="relative flex h-2.5 w-2.5">
         {isConnected && (
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -24,7 +24,7 @@ const SocketStatus = () => {
       </span>
 
       <span
-        className={`text-xs font-medium tracking-wide transition-colors duration-300 ${
+        className={`hidden md:block text-xs font-medium tracking-wide transition-colors duration-300 ${
           isConnected
             ? "text-emerald-300"
             : connectionError

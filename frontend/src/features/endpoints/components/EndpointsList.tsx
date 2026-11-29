@@ -23,7 +23,7 @@ const EndpointsList = () => {
       scroll: false,
     });
   };
- 
+
   useEffect(() => {
     const endpointList = (endpoints ?? []) as Endpoint[];
     if (!endpointList.length || searchParams.get("endpoint")) return;
@@ -32,7 +32,7 @@ const EndpointsList = () => {
   }, [endpoints]);
 
   return (
-    <div className="mx-1 space-y-2">
+    <div className="px-1 pr-3 pb-3 space-y-2 overflow-x-auto overflow-y-scroll h-[80%] scrollbar-thin scrollbar-thumb-pink-700 scrollbar-track-json-background hover:scrollbar-thumb-pink-500 rounded-xl bg-json-background ">
       {((endpoints ?? []) as Endpoint[]).map((endpoint: Endpoint) => (
         <div
           onClick={() => handleSelectedEndpoint(endpoint.id)}
