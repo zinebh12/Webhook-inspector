@@ -4,7 +4,7 @@ import { useEndpoints } from "../hooks/use-endpoints.hook";
 import type { Endpoint } from "@/types/endpoints.types";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useCallback } from "react";
 
 import DeleteBtn from "@/features/deleteEndpoint/components/DeleteBtn";
 
@@ -16,15 +16,18 @@ const EndpointsList = () => {
 
   const selectedId = searchParams.get("endpoint");
 
-  const handleSelectedEndpoint = (endpointId: string) => {
-    const params = new URLSearchParams(searchParams.toString());
+  const handleSelectedEndpoint = useCallback(
+    (endpointId: string) => {
+      const params = new URLSearchParams(searchParams.toString());
 
-    params.set("endpoint", endpointId);
+      params.set("endpoint", endpointId);
 
-    router.replace(`/dashboard?${params.toString()}`, {
-      scroll: false,
-    });
-  };
+      router.replace(`/dashboard?${params.toString()}`, {
+        scroll: false,
+      });
+    },
+    [router, searchParams],
+  );
 
   useEffect(() => {
     const endpointList = (endpoints ?? []) as Endpoint[];
@@ -40,7 +43,7 @@ const EndpointsList = () => {
     if (!endpointExists) {
       handleSelectedEndpoint(endpointList[0].id);
     }
-  }, [endpoints, searchParams]);
+  }, [endpoints, searchParams, handleSelectedEndpoint]);
 
   return (
     <div className="px-1 pr-3 pb-3 space-y-2 overflow-x-auto overflow-y-scroll h-[80%] scrollbar-thin scrollbar-thumb-pink-700 scrollbar-track-json-background hover:scrollbar-thumb-pink-500 rounded-xl bg-json-background ">
