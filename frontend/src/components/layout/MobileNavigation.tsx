@@ -9,7 +9,7 @@ const MobileNavigation = ({
       <button
         type="button"
         onClick={() => onTabChange("endpoints")}
-        className={`w-full text-center text-xs py-2 border-b-2 ${
+        className={`focus:outline-none w-full text-center text-sm py-2 border-b-2 ${
           activeTab === "endpoints" ? "border-white" : "border-transparent"
         }`}
       >
@@ -18,7 +18,7 @@ const MobileNavigation = ({
       <button
         type="button"
         onClick={() => onTabChange("requests")}
-        className={`w-full text-center text-xs py-2 border-b-2 ${
+        className={`focus:outline-none w-full text-center text-sm py-2 border-b-2 ${
           activeTab === "requests" ? "border-white" : "border-transparent"
         }`}
       >
