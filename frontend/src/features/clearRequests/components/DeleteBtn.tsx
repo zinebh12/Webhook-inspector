@@ -39,8 +39,8 @@ const DeleteBtn = ({ id }: { id: string | undefined }) => {
       <button
         onClick={handleClear}
         className="flex items-center gap-2
-    rounded-lg border border-border-default
-    bg-request-background px-3 py-2
+    rounded-lg underline md:no-underline md:border border-border-default
+    md:bg-request-background md:px-3 py-2
     text-sm font-medium text-request-method
     transition-all duration-200
     hover:border-border-hover

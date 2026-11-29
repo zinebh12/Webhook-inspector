@@ -9,26 +9,35 @@ import Logo from "./../../../public/logo.svg";
 
 export function Navbar() {
   return (
-    <nav className="space-y-4 md:space-y-0 flex items-start md:items-center justify-between flex-col p-2 border-b bg-sidebar-background border-border-default">
-      <div className="flex w-full justify-between">
-        <div className="flex w-full h-full items-center justfiy-center space-x-2">
+    <nav className="flex flex-col gap-3 p-3 border-b bg-sidebar-background border-border-default">
+      <div className="flex items-center justify-between gap-3 w-full">
+        {/* Logo - Left */}
+        <div className="flex items-center gap-2 shrink-0">
           <Image src={Logo} width={40} height={40} alt="logo" />
-          <div className="h-fit">
+          <div>
             <h1 className="font-bold text-lg md:text-sm">Hector</h1>
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-400 whitespace-nowrap">
               Inspect and replay in real time
             </p>
           </div>
         </div>
-        <div className="hidden md:block">
-          <SearchRequests />
+
+        {/* Search - Center (Desktop) */}
+        <div className="hidden md:flex flex-1 justify-center px-4">
+          <div className="w-full max-w-md">
+            <SearchRequests />
+          </div>
         </div>
-        <div className="flex">
+
+        {/* Actions - Right */}
+        <div className="flex items-center gap-2 shrink-0">
           <SocketStatus />
           <LogoutButton />
         </div>
       </div>
-      <div className="block md:hidden px-2 pb-2 w-full">
+
+      {/* Search - Mobile */}
+      <div className="md:hidden w-full">
         <SearchRequests />
       </div>
     </nav>

@@ -26,7 +26,7 @@ const IsActive = ({ endpoint }: Partial<EndpointResponse> = {}) => {
       onClick={toggleActivity}
       role="button"
       tabIndex={0}
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 
+      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5
     text-xs font-medium cursor-pointer transition-all duration-200
     ${
       endpoint?.isActive
@@ -39,7 +39,7 @@ const IsActive = ({ endpoint }: Partial<EndpointResponse> = {}) => {
           endpoint?.isActive ? "bg-status-success" : "bg-status-error"
         }`}
       />
-      {endpoint?.isActive ? "Active" : "Disabled"}
+      <span>{endpoint?.isActive ? "Active" : "Disabled"}</span>
     </div>
   );
 };
