@@ -1,4 +1,9 @@
+import { useState } from "react";
 import { useReplay } from "../hooks/use-replay.hook";
+
+import type { ToastVariant } from "@/components/ui/Toast";
+
+import Toast from "@/components/ui/Toast";
 
 const ReplayBtn = ({
   requestId,
@@ -7,6 +12,12 @@ const ReplayBtn = ({
   requestId: string;
   url: string | undefined;
 }) => {
+  const [toast, setToast] = useState<{
+    title: string;
+    message: string;
+    variant: ToastVariant;
+  } | null>();
+
   const replayMutation = useReplay();
 
   const handleOnClick = () => {
@@ -17,17 +28,39 @@ const ReplayBtn = ({
         { url, requestId },
         {
           onSuccess: () => {
-            console.log("replayed!");
+            setToast({
+              ...toast,
+              title: "Webhook replayed!",
+              message: "Your webhook was successfully replayed.",
+              variant: "success",
+            });
           },
           onError: () => {
-            console.log("didnt work");
+            setToast({
+              ...toast,
+              title: "Error replaying webhook!",
+              message: "Cannot replay webhook, try again later.",
+              variant: "error",
+            });
           },
         },
       );
     }
   };
 
-  return <button onClick={handleOnClick}>Replay</button>;
+  return (
+    <>
+      <button onClick={handleOnClick}>Replay</button>
+      {toast && (
+        <Toast
+          title={toast.title}
+          message={toast.message}
+          variant={toast.variant}
+          onClose={() => setToast(null)}
+        />
+      )}
+    </>
+  );
 };
 
 export default ReplayBtn;
