@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { useReplay } from "../hooks/use-replay.hook";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCirclePlay } from "@fortawesome/free-regular-svg-icons/faCirclePlay";
+
 import type { ToastVariant } from "@/components/ui/Toast";
 
 import Toast from "@/components/ui/Toast";
@@ -50,7 +53,13 @@ const ReplayBtn = ({
 
   return (
     <>
-      <button onClick={handleOnClick}>Replay</button>
+      <button
+        onClick={handleOnClick}
+        className="cursor-pointer bg-button-primary hover:bg-button-primary-hover text-text-primary px-2 py-1 rounded-md flex items-center gap-1"
+      >
+        <FontAwesomeIcon icon={faCirclePlay} />
+        <span>Replay</span>
+      </button>
       {toast && (
         <Toast
           title={toast.title}

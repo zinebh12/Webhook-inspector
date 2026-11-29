@@ -63,7 +63,7 @@ const RequestData = ({
             headerObject={JSON.parse(request.headers)}
             bodyObject={JSON.parse(request.body)}
           />
-          <div className="flex items-center justify-between space-x-4">
+          <div className="flex items-stretch justify-start space-x-4">
             <button className="cursor-pointer bg-button-disabled hover:bg-button-primary-hover text-text-secondary hover:text-text-primary px-2 py-2 rounded-md flex items-center gap-1">
               <FontAwesomeIcon icon={faCopy} />
               <span
