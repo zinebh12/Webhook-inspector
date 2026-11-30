@@ -28,7 +28,21 @@ export const useNewRequestSocket = (endpointId: string | null) => {
         (oldData) => {
           if (!oldData) return oldData;
 
-          return { ...oldData, data: [request, ...oldData.data] };
+          const alreadyExists = oldData.data.some(
+            (item) => item.id === request.id,
+          );
+
+          if (alreadyExists) return oldData;
+
+          return {
+            ...oldData,
+            data:
+              oldData.page === 1
+                ? [request, ...oldData.data].slice(0, 10)
+                : oldData.data,
+            total: oldData.total + 1,
+            totalPages: Math.ceil((oldData.total + 1) / 10),
+          };
         },
       );
     };
