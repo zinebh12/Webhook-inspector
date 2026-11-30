@@ -43,7 +43,7 @@ const EndpointsList = () => {
     if (!endpointExists) {
       handleSelectedEndpoint(endpointList[0].id);
     }
-  }, [endpoints, searchParams, handleSelectedEndpoint]);
+  }, [endpoints, searchParams, handleSelectedEndpoint, selectedId]);
 
   return (
     <div className="px-1 pr-3 pb-3 space-y-2 overflow-x-auto overflow-y-scroll h-[80%] scrollbar-thin scrollbar-thumb-pink-700 scrollbar-track-json-background hover:scrollbar-thumb-pink-500 rounded-xl bg-json-background ">
