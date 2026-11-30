@@ -6,6 +6,7 @@ import Toast, { ToastVariant } from "@/components/ui/Toast";
 import RequestData from "@/components/ui/RequestData";
 import { UseSearchContext } from "@/lib/search.context";
 import Pagination from "@/features/pagination/components/Pagination";
+import NoRequests from "@/components/ui/NoRequests";
 
 const Requests = ({ id }: { id: string | null }) => {
   useNewRequestSocket(id);
@@ -54,12 +55,17 @@ const Requests = ({ id }: { id: string | null }) => {
           setToast={setToast}
         />
       ))}
-      <Pagination
-        requests={requests}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
-        onPageChange={(page) => setCurrentPage(page)}
-      />
+
+      {requestsData?.length !== 0 && (
+        <Pagination
+          requests={requests}
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+          onPageChange={(page) => setCurrentPage(page)}
+        />
+      )}
+
+      {requestsData?.length === 0 && <NoRequests />}
       {toast && (
         <Toast
           title={toast.title}
