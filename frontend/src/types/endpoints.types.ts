@@ -13,7 +13,6 @@ export interface Endpoint {
 }
 
 export interface newEndpoint {
-  id: string;
   name: string;
   userId: number | undefined;
 }
