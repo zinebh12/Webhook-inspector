@@ -21,8 +21,10 @@ export const useNewRequestSocket = (endpointId: string | null) => {
     const handleNewRequest = (request: WebhookRequest) => {
       if (request.endpointId !== endpointId) return;
 
-      queryClient.setQueryData<WebhookRequests>(
-        ["endpoints", endpointId, "requests"],
+      queryClient.setQueriesData<WebhookRequests>(
+        {
+          queryKey: ["endpoints", endpointId, "requests"],
+        },
         (oldData) => {
           if (!oldData) return oldData;
 
@@ -39,5 +41,5 @@ export const useNewRequestSocket = (endpointId: string | null) => {
       socket.off("newRequest", handleNewRequest);
       socket.disconnect();
     };
-  }, [endpointId]);
+  }, [endpointId, queryClient]);
 };
