@@ -1,24 +1,13 @@
 import { EndpointResponse } from "@/types/endpoints.types";
 import { usePatchEndpoint } from "../hooks/use-active.hook";
-import { useQueryClient } from "@tanstack/react-query";
 
 const IsActive = ({ endpoint }: Partial<EndpointResponse> = {}) => {
-  const queryClient = useQueryClient();
-
   const patchActive = usePatchEndpoint();
 
   const toggleActivity = () => {
-    const nextIsActive = !endpoint?.isActive;
-    patchActive.mutate(
-      { id: endpoint?.id ?? "", isActive: nextIsActive },
-      {
-        onSuccess() {
-          queryClient.invalidateQueries({
-            queryKey: ["endpoints"],
-          });
-        },
-      },
-    );
+    if (!endpoint?.id) return;
+
+    patchActive.mutate({ id: endpoint?.id, isActive: !endpoint?.isActive });
   };
 
   return (
