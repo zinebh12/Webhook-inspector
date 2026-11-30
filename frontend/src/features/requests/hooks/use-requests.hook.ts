@@ -5,7 +5,7 @@ import { getRequests } from "@/services/requests.api";
 import type { WebhookRequests } from "@/types/requests.types";
 
 export const useRequests = (
-  id: string | null,
+  id: string | undefined,
   search: string = "",
   currentPage: number,
 ) => {

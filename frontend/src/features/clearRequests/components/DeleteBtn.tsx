@@ -1,4 +1,5 @@
 import { useClearHooks } from "../hooks/use-clear-requests.hook";
+import { useRequests } from "@/features/requests/hooks/use-requests.hook";
 
 import Toast, { ToastVariant } from "@/components/ui/Toast";
 
@@ -6,6 +7,7 @@ import { useState } from "react";
 
 const DeleteBtn = ({ id }: { id: string | undefined }) => {
   const clearHooksMutation = useClearHooks();
+  const { data: requests } = useRequests(id, "", 1);
 
   const [toast, setToast] = useState<{
     title: string;
@@ -37,6 +39,7 @@ const DeleteBtn = ({ id }: { id: string | undefined }) => {
   return (
     <>
       <button
+        disabled={requests?.total === 0}
         onClick={handleClear}
         className="flex items-center gap-2
     rounded-lg underline md:no-underline md:border border-border-default
@@ -52,7 +55,14 @@ const DeleteBtn = ({ id }: { id: string | undefined }) => {
     focus-visible:ring-border-focus
     focus-visible:ring-offset-2
     focus-visible:ring-offset-app-background
-    cursor-pointer"
+    cursor-pointer
+    disabled:opacity-40
+    disabled:cursor-not-allowed
+    disabled:pointer-events-none
+    disabled:hover:bg-transparent
+    disabled:hover:border-border-default
+    disabled:active:scale-100
+    "
       >
         Clear all hooks
       </button>
