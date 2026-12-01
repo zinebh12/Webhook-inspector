@@ -102,7 +102,7 @@ const EndpointsList = () => {
           </div>
         ))}
       </div>
-      <NoEndpointsSideBar endpoints={endpoints} />
+      {((endpoints ?? []) as Endpoint[]).length === 0 && <NoEndpointsSideBar />}
     </div>
   );
 };

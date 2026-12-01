@@ -31,7 +31,10 @@ const DashboardContent = () => {
         <MobileNavigation activeTab={activeTab} onTabChange={setActiveTab} />
         <div className="flex items-start justify-start w-full h-full">
           {activeTab === "endpoints" && <SideBar />}
-          {activeTab === "requests" && <EndpointData endpointId={endpointId} />}
+          {activeTab === "requests" && endpointId && (
+            <EndpointData endpointId={endpointId} />
+          )}
+          {activeTab === "requests" && !endpointId && <NoEndpoints />}
         </div>
       </div>
     </>
