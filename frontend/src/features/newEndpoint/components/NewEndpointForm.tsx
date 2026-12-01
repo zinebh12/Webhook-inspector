@@ -31,6 +31,7 @@ const NewEndpoint = () => {
           message: "Your endpoint was successfully created.",
           variant: "success",
         });
+        setFormData({ ...formData, name: "" });
       },
       onError: () => {
         setToast({
