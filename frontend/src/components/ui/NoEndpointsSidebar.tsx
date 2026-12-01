@@ -3,7 +3,11 @@ import { faCode } from "@fortawesome/free-solid-svg-icons/faCode";
 
 import type { Endpoint, Endpoints } from "@/types/endpoints.types";
 
-const NoEndpointsSideBar = ({ endpoints }: Endpoints) => {
+const NoEndpointsSideBar = ({
+  endpoints,
+}: {
+  endpoints: Endpoints | undefined;
+}) => {
   return (
     <>
       {((endpoints ?? []) as Endpoint[]).length === 0 && (
