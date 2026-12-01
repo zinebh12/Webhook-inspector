@@ -4,7 +4,6 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import authRoute from '../routes/auth.route';
 import endpointRoutes from '../routes/endpoint.route';
-import webhookRequestsRoutes from '../routes/webhookRequests.route';
 import webhookReceiverRoute from '../routes/webhookReceiver.route';
 import replayRoute from '../routes/replay.route';
 import { limiter, replayLimiter } from '../middleware/rateLimiter.middleware';
@@ -44,7 +43,6 @@ app.use(limiter);
 
 app.use('/api/auth', authRoute);
 app.use('/api/webhook/endpoints', endpointRoutes);
-app.use('/api/webhook/request', webhookRequestsRoutes);
 app.use('/hook', webhookReceiverRoute);
 app.use('/webhook', replayLimiter, replayRoute);
 
