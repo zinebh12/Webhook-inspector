@@ -5,11 +5,11 @@ const MobileNavigation = ({
   onTabChange,
 }: MobileNavigationProps) => {
   return (
-    <div className="flex items-center justify-between w-full ">
+    <div className="sticky top-0 z-10 bg-app-background flex items-center justify-between w-full ">
       <button
         type="button"
         onClick={() => onTabChange("endpoints")}
-        className={`focus:outline-none w-full text-center text-sm py-2 border-b-2 ${
+        className={`focus:outline-none w-full text-center text-sm py-3 border-b-2 ${
           activeTab === "endpoints" ? "border-white" : "border-transparent"
         }`}
       >
@@ -18,7 +18,7 @@ const MobileNavigation = ({
       <button
         type="button"
         onClick={() => onTabChange("requests")}
-        className={`focus:outline-none w-full text-center text-sm py-2 border-b-2 ${
+        className={`focus:outline-none w-full text-center text-sm py-3 border-b-2 ${
           activeTab === "requests" ? "border-white" : "border-transparent"
         }`}
       >
