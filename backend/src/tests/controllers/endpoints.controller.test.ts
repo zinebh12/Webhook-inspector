@@ -1,7 +1,7 @@
 import type { authRequest } from '../../types/express';
 import type { Response, NextFunction } from 'express';
 import request from 'supertest';
-import { describe, it, expect, jest } from '@jest/globals';
+import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 import { db } from '../../prisma/db';
 import app from '../../server/app';
 
@@ -30,6 +30,10 @@ jest.mock('../../prisma/db', () => ({
 const mockCreate = jest.spyOn(db.orm.public.WebhookEndpoint, 'create');
 
 const mockGet = jest.spyOn(db.orm.public.WebhookEndpoint, 'where');
+
+beforeEach(() => {
+  mockGet.mockReset();
+});
 
 describe('POST /endpoint', () => {
   it('resolves 201 when a new endpoint is created', async () => {
@@ -108,7 +112,7 @@ describe('POST /endpoint', () => {
 
 describe('GET /endpoint', () => {
   it('return 200 rows when found', async () => {
-    const mockEndpointRow = {
+    const mockEndpoint = {
       id: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
       userId: '7d9e2f14-3a5b-4c8e-9f21-6b0a1d3c5e77',
       name: 'Stripe test endpoint',
@@ -117,10 +121,10 @@ describe('GET /endpoint', () => {
       createdAt: new Date('2026-09-20T10:00:00.000Z'),
     };
 
-    mockGet.mockReturnValue({
-      all: jest
-        .fn<() => Promise<(typeof mockEndpointRow)[]>>()
-        .mockResolvedValue([mockEndpointRow]),
+    mockGet.mockReturnValueOnce({
+      orderBy: jest.fn().mockReturnValue({
+        all: jest.fn<() => Promise<(typeof mockEndpoint)[]>>().mockResolvedValue([mockEndpoint]),
+      }),
     } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
 
     const response = await request(app).get('/api/webhook/endpoints').expect(200);
@@ -135,7 +139,9 @@ describe('GET /endpoint', () => {
 
   it('confirms empty rows return, returns 200', async () => {
     mockGet.mockReturnValue({
-      all: jest.fn<() => Promise<[]>>().mockResolvedValue([]),
+      orderBy: jest.fn().mockReturnValue({
+        all: jest.fn<() => Promise<[]>>().mockResolvedValue([]),
+      }),
     } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
 
     const response = await request(app).get('/api/webhook/endpoints').expect(200);
@@ -181,7 +187,7 @@ describe('GET /endpoint/:id', () => {
     expect(response.body).toEqual(
       expect.objectContaining({
         endpoint: mockEndpointRow,
-        fullUrl: 'http://localhost:3000/hook/a1b2c3d4e5'
+        fullUrl: 'http://localhost:3001/hook/a1b2c3d4e5',
       }),
     );
   });

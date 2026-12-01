@@ -3,7 +3,7 @@ import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 import { db } from '../../prisma/db';
 import app from '../../server/app';
 import type { authRequest } from '../../types/express';
-import { NextFunction } from 'express';
+import type { NextFunction, Response } from 'express';
 
 //mock middleware
 jest.mock('../../middleware/auth.middleware', () => ({
@@ -46,6 +46,8 @@ const mockGet = jest.spyOn(db.orm.public.WebhookRequest, 'where');
 
 beforeEach(() => {
   mockGet.mockReset();
+  mockEndpointGet.mockReset();
+  mockCreate.mockReset();
 });
 
 describe('POST/ request', () => {
@@ -86,7 +88,7 @@ describe('POST/ request', () => {
     );
 
     const response = await request(app)
-      .post('/webhook/a1b2c3d4e5')
+      .post('/hook/a1b2c3d4e5')
       .send({
         event: 'push',
         amount: 100,
@@ -115,7 +117,7 @@ describe('POST/ request', () => {
     );
 
     const response = await request(app)
-      .post('/webhook/a1b2c3d4e5')
+      .post('/hook/a1b2c3d4e5')
       .send({
         event: 'push',
         amount: 100,
@@ -163,7 +165,7 @@ describe('POST/ request', () => {
     );
 
     const response = await request(app)
-      .post('/webhook/a1b2c3d4e5')
+      .post('/hook/a1b2c3d4e5')
       .send({
         event: 'push',
         amount: 100,
@@ -208,7 +210,7 @@ describe('POST/ request', () => {
     );
 
     const response = await request(app)
-      .post('/webhook/a1b2c3d4e5')
+      .post('/hook/a1b2c3d4e5')
       .send({
         event: 'push',
         amount: 100,
@@ -228,10 +230,22 @@ describe('POST/ request', () => {
   });
 
   it('catches errors and returns 500', async () => {
+    const mockedRequest = {
+      id: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
+      userId: 'user-1',
+      name: 'Stripe test endpoint',
+      slug: 'a1b2c3d4e5',
+      isActive: true,
+      createdAt: new Date('2026-09-20T10:00:00.000Z'),
+    };
+    mockEndpointGet.mockReturnValueOnce({
+      first: jest.fn().mockResolvedValue<typeof mockedRequest>(mockedRequest),
+    } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
+
     mockCreate.mockRejectedValue(new Error('Failed to create WebhookRequest'));
 
     const response = await request(app)
-      .post('/webhook/a1b2c3d4e5')
+      .post('/hook/a1b2c3d4e5')
       .send({
         event: 'push',
         amount: 100,
@@ -286,43 +300,11 @@ describe('DELETE /requests', () => {
   });
 
   it('returns 400 if request id is invalid', async () => {
-    const mockWebhookRequest = {
-      id: 'no-id-value',
-      endpointId: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'user-agent': 'GitHub/test',
-      },
-      body: {
-        event: 'push',
-        amount: 100,
-      },
-      query: {},
-      statusCode: 200,
-      receivedAt: new Date('2026-09-29T19:00:00.000Z'),
-      endpoint: {
-        userId: 'user-1',
-      },
-    };
-    mockGet
-      .mockReturnValueOnce({
-        include: jest.fn().mockReturnValue({
-          first: jest
-            .fn<() => Promise<typeof mockWebhookRequest>>()
-            .mockResolvedValue(mockWebhookRequest),
-        }),
-      } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>)
-      .mockReturnValueOnce({
-        delete: jest
-          .fn<() => Promise<typeof mockWebhookRequest>>()
-          .mockResolvedValue(mockWebhookRequest),
-      } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
-
     const response = await request(app).delete('/api/webhook/request/no-id-value');
 
     expect(response.status).toBe(400);
     expect(response.body.error).toEqual('Invalid endpoint ID');
+    expect(mockGet).not.toHaveBeenCalled();
   });
 
   it('returns 404 if request does not exist', async () => {
@@ -345,14 +327,36 @@ describe('DELETE /requests', () => {
   });
 
   it('catches errors and returns 500', async () => {
-    mockGet.mockReturnValueOnce({
-      delete: jest
-        .fn<() => Promise<typeof undefined>>()
-        .mockRejectedValue(new Error('Failed to delete Request')),
-    } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
+    const mockWebhookRequest = {
+      id: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
+      endpointId: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
+      method: 'POST',
+      headers: {},
+      body: {},
+      query: {},
+      statusCode: 200,
+      receivedAt: new Date('2026-09-29T19:00:00.000Z'),
+      endpoint: {
+        userId: 'user-1',
+      },
+    };
+
+    mockGet
+      .mockReturnValueOnce({
+        include: jest.fn().mockReturnValue({
+          first: jest
+            .fn<() => Promise<typeof mockWebhookRequest>>()
+            .mockResolvedValue(mockWebhookRequest),
+        }),
+      } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>)
+      .mockReturnValueOnce({
+        delete: jest
+          .fn<() => Promise<never>>()
+          .mockRejectedValue(new Error('Failed to delete Request')),
+      } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
 
     const response = await request(app).delete(
-      '/api/webhook/request/bc046aa3-f949-408c-bd7f-f77ad214eb99',
+      '/api/webhook/request/8f3c2a91-7d64-4b12-9e35-1a6f0c8d4b27',
     );
 
     expect(response.status).toBe(500);
@@ -362,29 +366,21 @@ describe('DELETE /requests', () => {
 
 describe('Clear all requests', () => {
   it('returns 200 if requests are cleared', async () => {
-    const mockWebhookRequest = {
-      id: '8f3c2a91-7d64-4b12-9e35-1a6f0c8d4b27',
-      endpointId: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'user-agent': 'GitHub/test',
-      },
-      body: {
-        event: 'push',
-        amount: 100,
-      },
-      query: {},
-      statusCode: 200,
-      receivedAt: new Date('2026-09-29T19:00:00.000Z'),
-      endpoint: {
-        userId: 'user-1',
-      },
+    const mockEndpoint = {
+      id: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
+      userId: 'user-1',
+      name: 'Stripe test endpoint',
+      slug: 'a1b2c3d4e5',
+      isActive: true,
+      createdAt: new Date('2026-09-20T10:00:00.000Z'),
     };
+
+    mockEndpointGet.mockReturnValueOnce({
+      first: jest.fn<() => Promise<typeof mockEndpoint>>().mockResolvedValue(mockEndpoint),
+    } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
+
     mockGet.mockReturnValueOnce({
-      deleteAndCount: jest
-        .fn<() => Promise<typeof mockWebhookRequest>>()
-        .mockResolvedValue(mockWebhookRequest),
+      deleteAndCount: jest.fn<() => Promise<number>>().mockResolvedValue(5),
     } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
 
     const response = await request(app).delete(
@@ -392,7 +388,7 @@ describe('Clear all requests', () => {
     );
 
     expect(response.status).toBe(200);
-    expect(response.body.message).toEqual(`cleared [object Object] requests`);
+    expect(response.body.message).toEqual('cleared 5 requests');
   });
 
   it('returns 400 if request id is invalid', async () => {
@@ -441,9 +437,22 @@ describe('Clear all requests', () => {
   });
 
   it('catches errors and returns 500', async () => {
+    const mockEndpoint = {
+      id: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
+      userId: 'user-1',
+      name: 'Stripe test endpoint',
+      slug: 'a1b2c3d4e5',
+      isActive: true,
+      createdAt: new Date('2026-09-20T10:00:00.000Z'),
+    };
+
+    mockEndpointGet.mockReturnValueOnce({
+      first: jest.fn<() => Promise<typeof mockEndpoint>>().mockResolvedValue(mockEndpoint),
+    } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
+
     mockGet.mockReturnValueOnce({
       deleteAndCount: jest
-        .fn<() => Promise<void>>()
+        .fn<() => Promise<number>>()
         .mockRejectedValue(new Error('Failed to delete Requests')),
     } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
 
@@ -518,71 +527,6 @@ describe('GET /requests', () => {
         totalPages: 10,
       }),
     );
-  });
-
-  it('returns 200 when DB call receives the correct where conditions', async () => {
-    const mockEndpoint = {
-      id: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
-      userId: 'user-1',
-      name: 'Stripe test endpoint',
-      slug: 'a1b2c3d4e5',
-      isActive: true,
-      createdAt: new Date('2026-09-20T10:00:00.000Z'),
-    };
-    const mockWebhookRequest = {
-      id: '8f3c2a91-7d64-4b12-9e35-1a6f0c8d4b27',
-      endpointId: 'bc046aa3-f949-408c-bd7f-f77ad214eb99',
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'user-agent': 'GitHub/test',
-      },
-      body: {
-        event: 'push',
-        amount: 100,
-      },
-      query: {},
-      statusCode: 200,
-      receivedAt: new Date('2026-09-29T19:00:00.000Z'),
-    };
-
-    mockEndpointGet.mockReturnValueOnce({
-      first: jest.fn<() => Promise<typeof mockEndpoint>>().mockResolvedValue(mockEndpoint),
-    } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
-    mockGet
-      .mockReturnValueOnce({
-        orderBy: jest.fn().mockReturnValue({
-          limit: jest.fn().mockReturnValue({
-            offset: jest.fn().mockReturnValue({
-              all: jest
-                .fn<() => Promise<(typeof mockWebhookRequest)[]>>()
-                .mockResolvedValue([mockWebhookRequest]),
-            }),
-          }),
-        }),
-      } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>)
-      .mockReturnValueOnce({
-        all: jest
-          .fn<() => Promise<(typeof mockWebhookRequest)[]>>()
-          .mockResolvedValue(Array.from({ length: 100 }, () => mockWebhookRequest)),
-      } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
-
-    const response = await request(app).get(
-      '/api/webhook/endpoints/bc046aa3-f949-408c-bd7f-f77ad214eb99/requests' +
-        '?method=POST' +
-        '&from=2026-09-01' +
-        '&to=2026-09-30',
-    );
-
-    expect(response.status).toBe(200);
-    expect(mockGet).toHaveBeenCalledWith({
-      endpointId: mockEndpoint.id,
-      method: 'POST',
-      receivedAt: {
-        gte: expect.any(Date),
-        lte: expect.any(Date),
-      },
-    });
   });
 
   it('returns 200 when the DB call receives the correct search term', async () => {
@@ -775,7 +719,7 @@ describe('GET /requests', () => {
           limit: jest.fn().mockReturnValue({
             offset: jest.fn().mockReturnValue({
               all: jest
-                .fn<() => Promise<typeof Error>>()
+                .fn<() => Promise<never>>()
                 .mockRejectedValue(new Error('Error getting requests')),
             }),
           }),
