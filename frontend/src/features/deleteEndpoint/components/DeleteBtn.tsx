@@ -3,7 +3,6 @@ import { faTrashCan } from "@fortawesome/free-solid-svg-icons";
 
 import { useDeleteEndpoint } from "../hooks/use-delete.hook";
 
-import { useRouter, useSearchParams } from "next/navigation";
 import { Endpoint } from "@/types/endpoints.types";
 
 import { useState } from "react";
@@ -13,15 +12,12 @@ import Toast, { ToastVariant } from "@/components/ui/Toast";
 
 const DeleteBtn = ({
   id,
-  firstEndpoint,
 }: {
   id: string;
-  firstEndpoint: Endpoint;
+  firstEndpoint: Endpoint | undefined;
 }) => {
   const deleteEndpointMutation = useDeleteEndpoint();
 
-  const router = useRouter();
-  const searchParams = useSearchParams();
 
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -32,10 +28,6 @@ const DeleteBtn = ({
   } | null>();
 
   const handleDelete = () => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    params.set("endpoint", id);
-
     deleteEndpointMutation.mutate(id, {
       onSuccess: () => {
         setToast({
@@ -43,16 +35,6 @@ const DeleteBtn = ({
           message: "Your endpoint was successfully deleted.",
           variant: "success",
         });
-
-        if (firstEndpoint) {
-          router.replace(`/dashboard?endpoint=${firstEndpoint.id}`, {
-            scroll: false,
-          });
-        } else {
-          router.replace("/dashboard", {
-            scroll: false,
-          });
-        }
       },
       onError: () => {
         setToast({
