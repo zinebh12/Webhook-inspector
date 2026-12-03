@@ -24,7 +24,7 @@ export const login = async <T>(path: string, user: LoginData): Promise<T> => {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Content-type": "application/json",
     },
     credentials: "include",
     body: JSON.stringify(user),
