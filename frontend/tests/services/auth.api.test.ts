@@ -11,18 +11,11 @@ import { register, login, user, logout } from "@/services/auth.api";
 
 import type { RegisterData, LoginData } from "@/types/auth.types";
 
-interface AuthResponse {
-  message: string;
-  token?: string;
-}
-
 interface UserResponse {
   id: string;
   email: string;
   name: string;
 }
-
-const API_BASE_URL = "http://localhost:3001/api/auth";
 
 const registerData: RegisterData = {
   email: "test@example.com",
