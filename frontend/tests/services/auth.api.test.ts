@@ -78,6 +78,7 @@ describe("Auth service", () => {
           body: JSON.stringify(registerData),
         },
       );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it("throws an error when user already exists", async () => {
@@ -118,6 +119,7 @@ describe("Auth service", () => {
           body: JSON.stringify(loginData),
         },
       );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it("throws an error when credentials are invalid", async () => {
@@ -159,6 +161,7 @@ describe("Auth service", () => {
           credentials: "include",
         },
       );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it("throws an error when user is not found", async () => {
@@ -188,6 +191,7 @@ describe("Auth service", () => {
           credentials: "include",
         },
       );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
     it("throws an API error when logout fails", async () => {
