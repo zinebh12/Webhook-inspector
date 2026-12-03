@@ -149,9 +149,16 @@ describe("Auth service", () => {
       };
 
       fetchMock.mockResolvedValue(mockResponse(mockUserData));
-      const result = await user("/dashboard");
+      const result = await user("/user");
 
       expect(result).toEqual(mockUserData);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/auth/user",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
     });
 
     it("throws an error when user is not found", async () => {
@@ -171,9 +178,16 @@ describe("Auth service", () => {
   describe("logout", () => {
     it("successfully logs out and returns response data", async () => {
       fetchMock.mockResolvedValue(mockResponse({ message: "Logged out" }));
-      const result = await logout("/register");
+      const result = await logout("/logout");
 
       expect(result).toEqual({ message: "Logged out" });
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/auth/logout",
+        {
+          method: "POST",
+          credentials: "include",
+        },
+      );
     });
 
     it("throws an API error when logout fails", async () => {
