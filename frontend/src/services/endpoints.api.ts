@@ -19,6 +19,7 @@ export const getEndpoints = async <T>(path: string): Promise<T> => {
 
 export const getSingleEndpoint = async <T>(path: string): Promise<T> => {
   const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: "GET",
     credentials: "include",
   });
 

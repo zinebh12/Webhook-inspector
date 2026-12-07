@@ -125,4 +125,62 @@ describe("endpoints", () => {
       await expect(getEndpoints("/")).rejects.toThrow("Network error");
     });
   });
+
+  describe("get a single endpoint", () => {
+    it("successfully returns endpoints", async () => {
+      const mockEndpoint: Endpoint = {
+        id: "endpoint-1",
+        name: "GitHub Webhooks",
+        slug: "github-webhooks",
+        createdAt: new Date("2026-01-15T10:00:00Z"),
+        isActive: true,
+        userId: 1,
+        requests: [],
+      };
+
+      fetchMock.mockResolvedValue(mockResponse(mockEndpoint));
+      const result = await getSingleEndpoint("/endpoint-1");
+
+      expect(result).toEqual(mockEndpoint);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/endpoint-1",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("returns an empty array when no endpoint is found", async () => {
+      fetchMock.mockResolvedValue(mockResponse([]));
+      const result = await getSingleEndpoint("/no-id");
+
+      expect(result).toEqual([]);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/no-id",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("throws an error when it fails to fetch the endpoint", async () => {
+      fetchMock.mockResolvedValue(
+        mockResponse({ message: "Failed to get endpoint" }, false),
+      );
+
+      await expect(getSingleEndpoint("/endpoint-1")).rejects.toThrow(
+        "Failed to get endpoint",
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/endpoint-1",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
 });
