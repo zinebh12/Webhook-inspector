@@ -1,0 +1,128 @@
+import {
+  describe,
+  it,
+  expect,
+  jest,
+  beforeEach,
+  afterEach,
+} from "@jest/globals";
+
+import {
+  getEndpoints,
+  getSingleEndpoint,
+  postEndpoint,
+  patchActiveEndpoint,
+  deleteEndpoint,
+} from "@/services/endpoints.api";
+
+import type {
+  Endpoint,
+  Endpoints,
+  EndpointResponse,
+} from "@/types/endpoints.types";
+
+describe("endpoints", () => {
+  let fetchMock: jest.MockedFunction<typeof fetch>;
+
+  beforeEach(() => {
+    fetchMock = jest.fn<typeof fetch>();
+
+    globalThis.fetch = fetchMock;
+  });
+
+  afterEach(() => {
+    fetchMock.mockReset();
+  });
+
+  const mockResponse = (data: unknown, ok: boolean = true): Response => {
+    return {
+      ok,
+      json: jest.fn<() => Promise<unknown>>().mockResolvedValue(data),
+    } as unknown as Response;
+  };
+
+  describe("get endpoints", () => {
+    it("successfully returns endpoints", async () => {
+      const mockEndpoints: Endpoints = {
+        endpoints: [
+          {
+            id: "endpoint-1",
+            name: "GitHub Webhooks",
+            slug: "github-webhooks",
+            createdAt: new Date("2026-01-15T10:00:00Z"),
+            isActive: true,
+            userId: 1,
+            requests: [],
+          },
+          {
+            id: "endpoint-2",
+            name: "Stripe Webhooks",
+            slug: "stripe-webhooks",
+            createdAt: new Date("2026-01-20T14:30:00Z"),
+            isActive: false,
+            userId: 1,
+            requests: [],
+          },
+          {
+            id: "endpoint-3",
+            name: "Test Endpoint",
+            slug: "test-endpoint",
+            createdAt: new Date("2026-02-01T09:15:00Z"),
+            isActive: true,
+            userId: undefined,
+            requests: [],
+          },
+        ],
+      };
+
+      fetchMock.mockResolvedValue(mockResponse(mockEndpoints));
+      const result = await getEndpoints("/");
+
+      expect(result).toEqual(mockEndpoints);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints?/",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("returns an empty array when no endpoints are found", async () => {
+      fetchMock.mockResolvedValue(mockResponse({ endpoints: [] }));
+      const result = await getEndpoints("/");
+
+      expect(result).toEqual({ endpoints: [] });
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints?/",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("throws an error when it fails to fetch endpoints", async () => {
+      fetchMock.mockResolvedValue(
+        mockResponse({ message: "Failed to fetch endpoints" }, false),
+      );
+
+      await expect(getEndpoints("/")).rejects.toThrow(
+        "Failed to fetch endpoints",
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints?/",
+        {
+          method: "GET",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("throws an error when the network request fails", async () => {
+      fetchMock.mockRejectedValue(new Error("Network error"));
+
+      await expect(getEndpoints("/")).rejects.toThrow("Network error");
+    });
+  });
+});
