@@ -126,7 +126,6 @@ describe("endpoints", () => {
       await expect(getEndpoints("/")).rejects.toThrow("Network error");
     });
   });
-
   describe("get a single endpoint", () => {
     it("successfully returns endpoints", async () => {
       const mockEndpoint: EndpointResponse = {
@@ -187,7 +186,6 @@ describe("endpoints", () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
   });
-
   describe("post endpoint", () => {
     it("successfully creates new endpoint", async () => {
       const mockNewEndpoint: newEndpoint = {
@@ -247,6 +245,50 @@ describe("endpoints", () => {
           },
           credentials: "include",
           body: JSON.stringify(mockNewEndpoint),
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
+  describe("toggle endpoint activity", () => {
+    it("successfully toggles endpoint activity", async () => {
+      const isActive = true;
+      fetchMock.mockResolvedValue(mockResponse(isActive));
+      const result = await patchActiveEndpoint("/endpoint-1", isActive);
+
+      expect(result).toEqual(isActive);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/endpoint-1",
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(isActive),
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("throws an error when it fails to patch the endpoint activity", async () => {
+      const isActive = true;
+
+      fetchMock.mockResolvedValue(
+        mockResponse({ message: "Failed to toggle endpoint" }, false),
+      );
+
+      await expect(
+        patchActiveEndpoint("/endpoint-1", isActive),
+      ).rejects.toThrow("Failed to toggle endpoint");
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/endpoint-1",
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(isActive),
         },
       );
       expect(fetchMock).toHaveBeenCalledTimes(1);
