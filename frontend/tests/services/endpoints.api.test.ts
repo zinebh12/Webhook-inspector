@@ -19,6 +19,7 @@ import type {
   Endpoint,
   Endpoints,
   EndpointResponse,
+  newEndpoint,
 } from "@/types/endpoints.types";
 
 describe("endpoints", () => {
@@ -128,14 +129,17 @@ describe("endpoints", () => {
 
   describe("get a single endpoint", () => {
     it("successfully returns endpoints", async () => {
-      const mockEndpoint: Endpoint = {
-        id: "endpoint-1",
-        name: "GitHub Webhooks",
-        slug: "github-webhooks",
-        createdAt: new Date("2026-01-15T10:00:00Z"),
-        isActive: true,
-        userId: 1,
-        requests: [],
+      const mockEndpoint: EndpointResponse = {
+        endpoint: {
+          id: "endpoint-1",
+          name: "GitHub Webhooks",
+          slug: "github-webhooks",
+          createdAt: new Date("2026-01-15T10:00:00Z"),
+          isActive: true,
+          userId: 1,
+          requests: [],
+        },
+        fullUrl: "http://localhost:3001/hook/github-webhooks",
       };
 
       fetchMock.mockResolvedValue(mockResponse(mockEndpoint));
@@ -178,6 +182,71 @@ describe("endpoints", () => {
         {
           method: "GET",
           credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe("post endpoint", () => {
+    it("successfully creates new endpoint", async () => {
+      const mockNewEndpoint: newEndpoint = {
+        name: "GitHub Webhooks",
+        userId: 1,
+      };
+
+      const mockNewEndpointResponse: EndpointResponse = {
+        endpoint: {
+          id: "endpoint-1",
+          name: "GitHub Webhooks",
+          slug: "github-webhooks",
+          createdAt: new Date("2026-01-15T10:00:00Z"),
+          isActive: true,
+          userId: 1,
+          requests: [],
+        },
+        fullUrl: "http://localhost:3001/hook/github-webhooks",
+      };
+
+      fetchMock.mockResolvedValue(mockResponse(mockNewEndpointResponse));
+      const result = await postEndpoint("/", mockNewEndpoint);
+
+      expect(result).toEqual(mockNewEndpointResponse);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints?/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(mockNewEndpoint),
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("throws an error when it fails to fetch the endpoint", async () => {
+      const mockNewEndpoint: newEndpoint = {
+        name: "GitHub Webhooks",
+        userId: 1,
+      };
+
+      fetchMock.mockResolvedValue(
+        mockResponse({ message: "Failed to add endpoint" }, false),
+      );
+
+      await expect(postEndpoint("/", mockNewEndpoint)).rejects.toThrow(
+        "Failed to add endpoint",
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints?/",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify(mockNewEndpoint),
         },
       );
       expect(fetchMock).toHaveBeenCalledTimes(1);
