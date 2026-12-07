@@ -294,4 +294,34 @@ describe("endpoints", () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
   });
+  describe("delete endpoint", () => {
+    it("successfully deletes an endpoint", async () => {
+      fetchMock.mockResolvedValue(mockResponse(null, true));
+
+      await expect(deleteEndpoint("/endpoint-1")).resolves.toBeUndefined();
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/endpoint-1",
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+    it("throws an error when deleting an endpoint fails", async () => {
+      fetchMock.mockResolvedValue(mockResponse(null, false));
+
+      await expect(deleteEndpoint("/endpoint-1")).rejects.toThrow(
+        "Failed to delete endpoint",
+      );
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://localhost:3001/api/webhook/endpoints/endpoint-1",
+        {
+          method: "DELETE",
+          credentials: "include",
+        },
+      );
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    });
+  });
 });
