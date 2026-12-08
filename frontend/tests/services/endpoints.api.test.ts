@@ -16,7 +16,6 @@ import {
 } from "@/services/endpoints.api";
 
 import type {
-  Endpoint,
   Endpoints,
   EndpointResponse,
   newEndpoint,
