@@ -140,11 +140,11 @@ export const clearRequests = async (req: authRequest, res: Response) => {
       return res.status(404).json({ error: 'Endpoint not found' });
     }
 
-    const deletedRequests = await db.orm.public.WebhookRequest.where({
+    await db.orm.public.WebhookRequest.where({
       endpointId: endpoint.id,
-    }).deleteAndCount();
+    }).delete();
 
-    return res.status(200).json({ message: `cleared ${deletedRequests} requests` });
+    return res.status(204).json();
   } catch (error) {
     console.error(error);
     res.status(500).json({
