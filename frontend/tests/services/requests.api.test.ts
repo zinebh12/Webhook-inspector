@@ -9,7 +9,7 @@ import {
 
 import { getRequests, clearHooks } from "@/services/requests.api";
 
-import type { WebhookRequest, WebhookRequests } from "@/types/requests.types";
+import type { WebhookRequests } from "@/types/requests.types";
 
 describe("requests", () => {
   let fetchMock: jest.MockedFunction<typeof fetch>;
