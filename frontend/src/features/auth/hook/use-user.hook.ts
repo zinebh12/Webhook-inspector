@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { user } from "@/services/auth.api";
-import { User } from "@/types/auth.types";
+import type { User } from "@/types/auth.types";
 
 export const useUser = () => {
   return useQuery({
