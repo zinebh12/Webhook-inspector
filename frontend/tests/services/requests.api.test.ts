@@ -172,7 +172,7 @@ describe("requests", () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
   });
-  describe("get requests", () => {
+  describe("clear requests", () => {
     it("successfully clears requests", async () => {
       fetchMock.mockResolvedValue(mockResponse(null, true));
 
