@@ -10,8 +10,8 @@ export const createQueryWrapper = () => {
     },
   });
 
-  const wrapper = ({ children }: { children: ReactNode }) => (
+  const Wrapper = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
-  return wrapper;
+  return { Wrapper, queryClient };
 };
