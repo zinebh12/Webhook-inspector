@@ -20,12 +20,14 @@ export const useClearHooks = () => {
         queryKey,
       });
 
-      queryClient.setQueryData<WebhookRequest>(queryKey, (old) => {
-        if (!old) return old;
-        return {
-          ...old,
-          data: [],
-        };
+      prevRequests.forEach(([key]) => {
+        queryClient.setQueryData<WebhookRequest>(key, (old) => {
+          if (!old) return old;
+          return {
+            ...old,
+            data: [],
+          };
+        });
       });
 
       return { prevRequests };
