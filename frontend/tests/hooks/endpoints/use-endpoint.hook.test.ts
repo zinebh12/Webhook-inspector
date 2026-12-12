@@ -19,6 +19,10 @@ const mockEndpoint: Endpoint = {
   requests: [],
 };
 
+beforeEach(() => {
+  jest.clearAllMocks();
+});
+
 describe("use endpoint", () => {
   it("successfully gets the endpoint", async () => {
     const { Wrapper } = createQueryWrapper();
@@ -50,7 +54,6 @@ describe("use endpoint", () => {
     await waitFor(() => {
       expect(result.current.isError).toEqual(true);
     });
-    expect(result.current.isError).toBe(true);
 
     expect(result.current.error).toEqual(error);
     expect(result.current.data).toBeUndefined();
@@ -59,7 +62,7 @@ describe("use endpoint", () => {
   it("returns a pending state while fetching the endpoint", () => {
     const { Wrapper } = createQueryWrapper();
 
-    jest.mocked(getSingleEndpoint).mockResolvedValue(new Promise(() => {}));
+    jest.mocked(getSingleEndpoint).mockReturnValue(new Promise(() => {}));
 
     const { result } = renderHook(() => useEndpoint("endpoint-1"), {
       wrapper: Wrapper,
