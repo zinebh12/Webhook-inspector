@@ -14,6 +14,11 @@ export interface LoginData {
   password: string;
 }
 
+export type AuthResponse = {
+  id: string;
+  email: string;
+};
+
 export interface AuthContextType {
   user: User | null;
   loading: boolean;
