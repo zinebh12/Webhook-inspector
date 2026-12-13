@@ -20,6 +20,9 @@ const mockAuthResponse: AuthResponse = {
 };
 
 describe("use login", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
   it("successfully logs in", async () => {
     const { Wrapper } = createQueryWrapper();
 
