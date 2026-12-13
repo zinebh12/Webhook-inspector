@@ -3,11 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { patchActiveEndpoint } from "@/services/endpoints.api";
 import { EndpointResponse } from "@/types/endpoints.types";
-
-type toggleIsActive = {
-  id: string;
-  isActive: boolean;
-};
+import type { toggleIsActive } from "@/types/endpoints.types";
 
 export const usePatchEndpoint = () => {
   const queryClient = useQueryClient();
@@ -26,7 +22,7 @@ export const usePatchEndpoint = () => {
         id,
       ]);
 
-      queryClient.setQueryData<EndpointResponse>(["endpoint"], (old) =>
+      queryClient.setQueryData<EndpointResponse>(["endpoint", id], (old) =>
         old ? { ...old, isActive } : old,
       );
 

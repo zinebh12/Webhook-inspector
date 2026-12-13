@@ -21,3 +21,8 @@ export type EndpointResponse = {
   endpoint: Endpoint;
   fullUrl: string;
 };
+
+export type toggleIsActive = {
+  id: string;
+  isActive: boolean;
+};
