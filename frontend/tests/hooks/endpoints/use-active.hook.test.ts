@@ -4,7 +4,6 @@ import { usePatchEndpoint } from "@/features/isActive/hooks/use-active.hook";
 import { patchActiveEndpoint } from "@/services/endpoints.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
 import type { EndpointResponse, toggleIsActive } from "@/types/endpoints.types";
-import { prefix } from "@fortawesome/free-solid-svg-icons/faZap";
 
 jest.mock("@/services/endpoints.api", () => ({
   patchActiveEndpoint: jest.fn(),
