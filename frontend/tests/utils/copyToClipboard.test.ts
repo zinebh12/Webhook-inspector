@@ -1,11 +1,5 @@
 import { describe, it, expect, jest } from "@jest/globals";
-import { act, renderHook } from "@testing-library/react";
 import { copyToClipboard } from "@/utils/copyToClipboard";
-import type { Toast } from "@/types/toast.types";
-
-// jest.mock("@/utils/copyToClipboard", () => ({
-//   copyToClipboard: jest.fn(),
-// }));
 
 const mockSuccessToast = {
   title: "Copied!",
