@@ -3,35 +3,11 @@ import { renderHook } from "@testing-library/react";
 import { useReplay } from "@/features/replay/hooks/use-replay.hook";
 import { replay } from "@/services/replay.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
-import type { WebhookRequest } from "@/types/requests.types";
+import { mockRequest } from "../../fixtures/request.fixture";
 
 jest.mock("@/services/replay.api", () => ({
   replay: jest.fn(),
 }));
-
-const mockRequest: WebhookRequest = {
-  id: "request-1",
-  endpointId: "endpoint-1",
-  body: {
-    message: "GitHub push event received",
-  },
-  headers: {
-    "cache-control": "no-cache",
-    "postman-token": "token-123",
-    "content-type": "application/json",
-    "content-length": "45",
-    host: "localhost:3001",
-    "user-agent": "PostmanRuntime/7.43.0",
-    accept: "*/*",
-    "accept-encoding": "gzip, deflate, br",
-    connection: "keep-alive",
-  },
-  ip: "192.168.1.10",
-  method: "POST",
-  query: {},
-  receivedAt: "2026-02-01T10:30:00.000Z",
-  statusCode: 200,
-};
 
 describe("replay hook", () => {
   beforeEach(() => {

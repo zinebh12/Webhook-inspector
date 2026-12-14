@@ -3,21 +3,11 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { useLogin } from "@/features/login/hooks/use-login.hook";
 import { login } from "@/services/auth.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
-import type { LoginData, AuthResponse } from "@/types/auth.types";
+import { mockLogin, mockAuthResponse } from "../../fixtures/user.fixture";
 
 jest.mock("@/services/auth.api", () => ({
   login: jest.fn(),
 }));
-
-const mockLogin: LoginData = {
-  email: "user@example.com",
-  password: "test123",
-};
-
-const mockAuthResponse: AuthResponse = {
-  id: "user-1",
-  email: "user@example.com",
-};
 
 describe("use login", () => {
   beforeEach(() => {

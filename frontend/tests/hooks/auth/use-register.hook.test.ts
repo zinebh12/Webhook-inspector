@@ -3,21 +3,11 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { useRegister } from "@/features/register/hooks/use-register.hook";
 import { register } from "@/services/auth.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
-import type { RegisterData, AuthResponse } from "@/types/auth.types";
+import { mockAuthResponse, mockRegister } from "../../fixtures/user.fixture";
 
 jest.mock("@/services/auth.api", () => ({
   register: jest.fn(),
 }));
-
-const mockRegister: RegisterData = {
-  email: "user@example.com",
-  password: "test123",
-};
-
-const mockAuthResponse: AuthResponse = {
-  id: "user-1",
-  email: "user@example.com",
-};
 
 describe("use register", () => {
   beforeEach(() => {

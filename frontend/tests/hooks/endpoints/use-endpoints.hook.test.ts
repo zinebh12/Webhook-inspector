@@ -3,21 +3,12 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { useEndpoints } from "@/features/endpoints/hooks/use-endpoints.hook";
 import { getEndpoints } from "@/services/endpoints.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
-import type { Endpoint } from "@/types/endpoints.types";
+
+import { mockEndpoint } from "../../fixtures/endpoint.fixture";
 
 jest.mock("@/services/endpoints.api", () => ({
   getEndpoints: jest.fn(),
 }));
-
-const mockEndpoint: Endpoint = {
-  id: "endpoint-1",
-  name: "GitHub Webhooks",
-  slug: "github-webhooks",
-  createdAt: new Date("2026-01-15T10:00:00Z"),
-  isActive: true,
-  userId: 1,
-  requests: [],
-};
 
 beforeEach(() => {
   jest.clearAllMocks();

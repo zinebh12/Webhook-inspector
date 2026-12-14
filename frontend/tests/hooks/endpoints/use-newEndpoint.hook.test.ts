@@ -2,27 +2,13 @@ import { describe, it, expect, jest } from "@jest/globals";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { usePostEndpoint } from "@/features/newEndpoint/hooks/use-newEndpoint.hook";
 import { postEndpoint } from "@/services/endpoints.api";
+import type { Endpoint } from "@/types/endpoints.types";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
-import type { newEndpoint, Endpoint } from "@/types/endpoints.types";
+import { mockEndpoint, mockNewEndpoint } from "../../fixtures/endpoint.fixture";
 
 jest.mock("@/services/endpoints.api", () => ({
   postEndpoint: jest.fn(),
 }));
-
-const mockEndpoint: Endpoint = {
-  id: "endpoint-1",
-  name: "GitHub Webhooks",
-  slug: "github-webhooks",
-  createdAt: new Date("2026-01-15T10:00:00Z"),
-  isActive: true,
-  userId: 1,
-  requests: [],
-};
-
-const mockNewEndpoint: newEndpoint = {
-  userId: 1,
-  name: "GitHub Webhooks",
-};
 
 describe("post endpoint hook", () => {
   beforeEach(() => {

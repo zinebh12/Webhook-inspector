@@ -15,11 +15,12 @@ import {
   deleteEndpoint,
 } from "@/services/endpoints.api";
 
-import type {
-  Endpoints,
-  EndpointResponse,
-  newEndpoint,
-} from "@/types/endpoints.types";
+import {
+  mockEndpoint,
+  mockEndpoints,
+  mockEndpointResponse,
+  mockNewEndpoint,
+} from "../fixtures/endpoint.fixture";
 
 describe("endpoints", () => {
   let fetchMock: jest.MockedFunction<typeof fetch>;
@@ -43,38 +44,6 @@ describe("endpoints", () => {
 
   describe("get endpoints", () => {
     it("successfully returns endpoints", async () => {
-      const mockEndpoints: Endpoints = {
-        endpoints: [
-          {
-            id: "endpoint-1",
-            name: "GitHub Webhooks",
-            slug: "github-webhooks",
-            createdAt: new Date("2026-01-15T10:00:00Z"),
-            isActive: true,
-            userId: 1,
-            requests: [],
-          },
-          {
-            id: "endpoint-2",
-            name: "Stripe Webhooks",
-            slug: "stripe-webhooks",
-            createdAt: new Date("2026-01-20T14:30:00Z"),
-            isActive: false,
-            userId: 1,
-            requests: [],
-          },
-          {
-            id: "endpoint-3",
-            name: "Test Endpoint",
-            slug: "test-endpoint",
-            createdAt: new Date("2026-02-01T09:15:00Z"),
-            isActive: true,
-            userId: undefined,
-            requests: [],
-          },
-        ],
-      };
-
       fetchMock.mockResolvedValue(mockResponse(mockEndpoints));
       const result = await getEndpoints("/");
 
@@ -127,19 +96,6 @@ describe("endpoints", () => {
   });
   describe("get a single endpoint", () => {
     it("successfully returns endpoints", async () => {
-      const mockEndpoint: EndpointResponse = {
-        endpoint: {
-          id: "endpoint-1",
-          name: "GitHub Webhooks",
-          slug: "github-webhooks",
-          createdAt: new Date("2026-01-15T10:00:00Z"),
-          isActive: true,
-          userId: 1,
-          requests: [],
-        },
-        fullUrl: "http://localhost:3001/hook/github-webhooks",
-      };
-
       fetchMock.mockResolvedValue(mockResponse(mockEndpoint));
       const result = await getSingleEndpoint("/endpoint-1");
 
@@ -187,28 +143,10 @@ describe("endpoints", () => {
   });
   describe("post endpoint", () => {
     it("successfully creates new endpoint", async () => {
-      const mockNewEndpoint: newEndpoint = {
-        name: "GitHub Webhooks",
-        userId: 1,
-      };
-
-      const mockNewEndpointResponse: EndpointResponse = {
-        endpoint: {
-          id: "endpoint-1",
-          name: "GitHub Webhooks",
-          slug: "github-webhooks",
-          createdAt: new Date("2026-01-15T10:00:00Z"),
-          isActive: true,
-          userId: 1,
-          requests: [],
-        },
-        fullUrl: "http://localhost:3001/hook/github-webhooks",
-      };
-
-      fetchMock.mockResolvedValue(mockResponse(mockNewEndpointResponse));
+      fetchMock.mockResolvedValue(mockResponse(mockEndpointResponse));
       const result = await postEndpoint("/", mockNewEndpoint);
 
-      expect(result).toEqual(mockNewEndpointResponse);
+      expect(result).toEqual(mockEndpointResponse);
       expect(fetchMock).toHaveBeenCalledWith(
         "http://localhost:3001/api/webhook/endpoints?/",
         {
@@ -223,11 +161,6 @@ describe("endpoints", () => {
       expect(fetchMock).toHaveBeenCalledTimes(1);
     });
     it("throws an error when it fails to fetch the endpoint", async () => {
-      const mockNewEndpoint: newEndpoint = {
-        name: "GitHub Webhooks",
-        userId: 1,
-      };
-
       fetchMock.mockResolvedValue(
         mockResponse({ message: "Failed to add endpoint" }, false),
       );

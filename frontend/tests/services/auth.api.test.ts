@@ -8,24 +8,11 @@ import {
 } from "@jest/globals";
 
 import { register, login, user, logout } from "@/services/auth.api";
-
-import type { RegisterData, LoginData } from "@/types/auth.types";
-
-interface UserResponse {
-  id: string;
-  email: string;
-  name: string;
-}
-
-const registerData: RegisterData = {
-  email: "test@example.com",
-  password: "Password123!",
-};
-
-const loginData: LoginData = {
-  email: "test@example.com",
-  password: "Password123!",
-};
+import {
+  mockRegister,
+  mockLogin,
+  mockAuthResponse,
+} from "../fixtures/user.fixture";
 
 const mockResponse = (data: unknown, ok: boolean = true): Response => {
   return {
@@ -57,7 +44,7 @@ describe("Auth service", () => {
   describe("Register", () => {
     it("Registers a user successfully", async () => {
       fetchMock.mockResolvedValue(mockResponse({ message: "success" }));
-      const result = await register("/register", registerData);
+      const result = await register("/register", mockRegister);
 
       expect(result).toEqual({ message: "success" });
       expect(fetchMock).toHaveBeenCalledWith(
@@ -68,7 +55,7 @@ describe("Auth service", () => {
             "Content-type": "application/json",
           },
           credentials: "include",
-          body: JSON.stringify(registerData),
+          body: JSON.stringify(mockRegister),
         },
       );
       expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -79,7 +66,7 @@ describe("Auth service", () => {
         mockErrorResponse({ error: "Email already exists" }),
       );
 
-      await expect(register("/register", registerData)).rejects.toThrow(
+      await expect(register("/register", mockRegister)).rejects.toThrow(
         "Email already exists",
       );
     });
@@ -89,7 +76,7 @@ describe("Auth service", () => {
         mockErrorResponse({ error: "Failed to register user" }),
       );
 
-      await expect(register("/register", registerData)).rejects.toThrow(
+      await expect(register("/register", mockRegister)).rejects.toThrow(
         "Failed to register user",
       );
     });
@@ -97,7 +84,7 @@ describe("Auth service", () => {
   describe("login", () => {
     it("logins a user successfully", async () => {
       fetchMock.mockResolvedValue(mockResponse({ message: "success" }));
-      const result = await login("/login", loginData);
+      const result = await login("/login", mockLogin);
 
       expect(result).toEqual({ message: "success" });
 
@@ -109,7 +96,7 @@ describe("Auth service", () => {
             "Content-type": "application/json",
           },
           credentials: "include",
-          body: JSON.stringify(loginData),
+          body: JSON.stringify(mockLogin),
         },
       );
       expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -120,7 +107,7 @@ describe("Auth service", () => {
         mockErrorResponse({ error: "Invalid credentials" }),
       );
 
-      await expect(login("/login", loginData)).rejects.toThrow(
+      await expect(login("/login", mockLogin)).rejects.toThrow(
         "Invalid credentials",
       );
     });
@@ -130,23 +117,17 @@ describe("Auth service", () => {
         mockErrorResponse({ error: "Invalid email or password" }),
       );
 
-      await expect(login("/login", loginData)).rejects.toThrow(
+      await expect(login("/login", mockLogin)).rejects.toThrow(
         "Invalid email or password",
       );
     });
   });
   describe("user", () => {
     it("successfully retrieves user data", async () => {
-      const mockUserData: UserResponse = {
-        id: "user-1",
-        name: "Test User",
-        email: "test@example.com",
-      };
-
-      fetchMock.mockResolvedValue(mockResponse(mockUserData));
+      fetchMock.mockResolvedValue(mockResponse(mockAuthResponse));
       const result = await user("/user");
 
-      expect(result).toEqual(mockUserData);
+      expect(result).toEqual(mockAuthResponse);
       expect(fetchMock).toHaveBeenCalledWith(
         "http://localhost:3001/api/auth/user",
         {

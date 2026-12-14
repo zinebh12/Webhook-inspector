@@ -3,21 +3,16 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import { usePatchEndpoint } from "@/features/isActive/hooks/use-active.hook";
 import { patchActiveEndpoint } from "@/services/endpoints.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
-import type { EndpointResponse, toggleIsActive } from "@/types/endpoints.types";
+import type { EndpointResponse } from "@/types/endpoints.types";
+
+import {
+  previousEndpoint,
+  updatedEndpoint,
+} from "../../fixtures/endpoint.fixture";
 
 jest.mock("@/services/endpoints.api", () => ({
   patchActiveEndpoint: jest.fn(),
 }));
-
-const previousEndpoint: toggleIsActive = {
-  id: "endpoint-1",
-  isActive: false,
-};
-
-const updatedEndpoint: toggleIsActive = {
-  id: "endpoint-1",
-  isActive: true,
-};
 
 describe("use patch endpoint hook", () => {
   it("successfully patches the endpoint", async () => {

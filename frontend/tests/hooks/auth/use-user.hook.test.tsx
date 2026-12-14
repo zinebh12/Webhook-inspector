@@ -2,24 +2,18 @@ import { describe, it, expect, jest } from "@jest/globals";
 import { renderHook, waitFor } from "@testing-library/react";
 import { useUser } from "@/features/auth/hook/use-user.hook";
 import { user } from "@/services/auth.api";
-import type { User } from "@/types/auth.types";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
+import { mockAuthResponse } from "../../fixtures/user.fixture";
 
 jest.mock("@/services/auth.api", () => ({
   user: jest.fn(),
 }));
 
-const mockUser: User = {
-  id: 1,
-  email: "test@example.com",
-  name: "Test User",
-};
-
 describe("use user", () => {
   it("succesfully fetches the user", async () => {
     const { Wrapper } = createQueryWrapper();
 
-    jest.mocked(user).mockResolvedValue(mockUser);
+    jest.mocked(user).mockResolvedValue(mockAuthResponse);
 
     const { result } = renderHook(() => useUser(), {
       wrapper: Wrapper,
@@ -29,7 +23,7 @@ describe("use user", () => {
       expect(result.current.isSuccess).toBe(true);
     });
 
-    expect(result.current.data).toEqual(mockUser);
+    expect(result.current.data).toEqual(mockAuthResponse);
     expect(user).toHaveBeenCalledWith("/user");
   });
 

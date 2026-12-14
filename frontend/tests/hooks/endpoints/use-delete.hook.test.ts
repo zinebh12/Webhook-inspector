@@ -6,6 +6,11 @@ import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
 import type { Endpoint } from "@/types/endpoints.types";
 import { useRouter } from "next/navigation";
 
+import {
+  mockEndpoint,
+  mockClosestEndpoint,
+} from "../../fixtures/endpoint.fixture";
+
 jest.mock("next/navigation", () => ({
   useRouter: jest.fn(),
 }));
@@ -34,15 +39,6 @@ beforeEach(() => {
 
 describe("use delete endpoint", () => {
   it("successfully deletes an endpoint", async () => {
-    const mockEndpoint: Endpoint = {
-      id: "endpoint-1",
-      name: "GitHub Webhooks",
-      slug: "github-webhooks",
-      createdAt: new Date("2026-01-15T10:00:00Z"),
-      isActive: true,
-      userId: 1,
-      requests: [],
-    };
     const { Wrapper, queryClient } = createQueryWrapper();
     queryClient.setQueryData<Endpoint[]>(["endpoints"], [mockEndpoint]);
 
@@ -59,26 +55,6 @@ describe("use delete endpoint", () => {
     expect(queryClient.getQueryData(["endpoints"])).toEqual([]);
   });
   it("redirects to the first remaining endpoint after deletion", async () => {
-    const mockEndpoint: Endpoint = {
-      id: "endpoint-1",
-      name: "GitHub Webhooks",
-      slug: "github-webhooks",
-      createdAt: new Date("2026-01-15T10:00:00Z"),
-      isActive: true,
-      userId: 1,
-      requests: [],
-    };
-
-    const mockClosestEndpoint: Endpoint = {
-      id: "endpoint-2",
-      name: "GitHub Webhooks",
-      slug: "github-webhooks",
-      createdAt: new Date("2026-01-15T10:00:00Z"),
-      isActive: true,
-      userId: 1,
-      requests: [],
-    };
-
     const { Wrapper, queryClient } = createQueryWrapper();
     queryClient.setQueryData<Endpoint[]>(
       ["endpoints"],
@@ -101,15 +77,6 @@ describe("use delete endpoint", () => {
   });
   it("throws an error if it fails to delete an endpoint", async () => {
     const error = new Error("Failed to delete endpoint");
-    const mockEndpoint: Endpoint = {
-      id: "endpoint-1",
-      name: "GitHub Webhooks",
-      slug: "github-webhooks",
-      createdAt: new Date("2026-01-15T10:00:00Z"),
-      isActive: true,
-      userId: 1,
-      requests: [],
-    };
     const { Wrapper, queryClient } = createQueryWrapper();
     queryClient.setQueryData<Endpoint[]>(["endpoints"], [mockEndpoint]);
 

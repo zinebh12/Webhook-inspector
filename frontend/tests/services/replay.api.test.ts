@@ -8,7 +8,7 @@ import {
 } from "@jest/globals";
 
 import { replay } from "@/services/replay.api";
-import { WebhookRequest } from "@/types/requests.types";
+import { mockRequest } from "../fixtures/request.fixture";
 
 describe("replay", () => {
   let fetchMock: jest.MockedFunction<typeof fetch>;
@@ -31,29 +31,6 @@ describe("replay", () => {
   };
 
   it("replays requests", async () => {
-    const mockRequest: WebhookRequest = {
-      id: "request-1",
-      endpointId: "endpoint-1",
-      body: {
-        message: "GitHub push event received",
-      },
-      headers: {
-        "cache-control": "no-cache",
-        "postman-token": "token-123",
-        "content-type": "application/json",
-        "content-length": "45",
-        host: "localhost:3001",
-        "user-agent": "PostmanRuntime/7.43.0",
-        accept: "*/*",
-        "accept-encoding": "gzip, deflate, br",
-        connection: "keep-alive",
-      },
-      ip: "192.168.1.10",
-      method: "POST",
-      query: {},
-      receivedAt: "2026-02-01T10:30:00.000Z",
-      statusCode: 200,
-    };
     fetchMock.mockResolvedValue(mockResponse(mockRequest));
 
     const result = await replay(
