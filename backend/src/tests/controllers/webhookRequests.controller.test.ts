@@ -273,15 +273,14 @@ describe('Clear all requests', () => {
     } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
 
     mockGet.mockReturnValueOnce({
-      deleteAndCount: jest.fn<() => Promise<number>>().mockResolvedValue(5),
+      delete: jest.fn<() => Promise<typeof mockEndpoint>>().mockResolvedValue(mockEndpoint),
     } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
 
     const response = await request(app).delete(
       '/api/webhook/endpoints/bc046aa3-f949-408c-bd7f-f77ad214eb99/requests/',
     );
 
-    expect(response.status).toBe(200);
-    expect(response.body.message).toEqual('cleared 5 requests');
+    expect(response.status).toBe(204);
   });
 
   it('returns 400 if request id is invalid', async () => {
