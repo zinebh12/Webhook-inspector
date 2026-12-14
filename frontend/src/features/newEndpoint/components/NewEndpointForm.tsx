@@ -5,7 +5,8 @@ import { usePostEndpoint } from "../hooks/use-newEndpoint.hook";
 import { useUser } from "@/features/auth/hook/use-user.hook";
 import Input from "@/components/ui/Input";
 import AddButton from "@/components/ui/AddButton";
-import Toast, { ToastVariant } from "@/components/ui/Toast";
+import Toast from "@/components/ui/Toast";
+import type { ToastVariant } from "@/types/toast.types";
 
 const NewEndpoint = () => {
   const { data: user } = useUser();

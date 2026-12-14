@@ -8,16 +8,7 @@ import {
   faCircleInfo,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
-
-export type ToastVariant = "success" | "error" | "info";
-
-type ToastProps = {
-  title: string;
-  message: string;
-  variant?: ToastVariant;
-  onClose: () => void;
-  duration?: number;
-};
+import type { ToastProps } from "@/types/toast.types";
 
 const Toast = ({
   title,
@@ -26,7 +17,6 @@ const Toast = ({
   onClose,
   duration = 3500,
 }: ToastProps) => {
- 
   useEffect(() => {
     const timer = setTimeout(onClose, duration);
     return () => clearTimeout(timer);

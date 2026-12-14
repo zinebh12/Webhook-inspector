@@ -4,7 +4,8 @@ import { EndpointResponse } from "@/types/endpoints.types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCopy } from "@fortawesome/free-regular-svg-icons";
 import IsActive from "@/features/isActive/components/IsActive";
-import Toast, { ToastVariant } from "@/components/ui/Toast";
+import Toast from "@/components/ui/Toast";
+import type { ToastVariant } from "@/types/toast.types";
 
 import { copyToClipboard } from "@/utils/copyToClipboard";
 

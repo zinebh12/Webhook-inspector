@@ -6,7 +6,7 @@ import { useState } from "react";
 import JsonFormatting from "./JsonFormatting";
 import { copyToClipboard } from "@/utils/copyToClipboard";
 import { WebhookRequest } from "@/types/requests.types";
-import { ToastVariant } from "./Toast";
+import type { ToastVariant } from "@/types/toast.types";
 import ReplayBtn from "@/features/replay/components/ReplayBtn";
 
 const RequestData = ({

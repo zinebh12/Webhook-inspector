@@ -2,7 +2,8 @@ import { useRequests } from "../hooks/use-requests.hook";
 import { useNewRequestSocket } from "../hooks/new-request-socket.hook";
 
 import { useState } from "react";
-import Toast, { ToastVariant } from "@/components/ui/Toast";
+import Toast from "@/components/ui/Toast";
+import type { ToastVariant } from "@/types/toast.types";
 import RequestData from "@/components/ui/RequestData";
 import { UseSearchContext } from "@/lib/search.context";
 import Pagination from "@/features/pagination/components/Pagination";

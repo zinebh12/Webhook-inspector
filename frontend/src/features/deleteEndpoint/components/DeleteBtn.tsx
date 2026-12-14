@@ -8,7 +8,8 @@ import { Endpoint } from "@/types/endpoints.types";
 import { useState } from "react";
 import DeleteEndpointDialog from "@/components/ui/DeleteEndpointDialog";
 
-import Toast, { ToastVariant } from "@/components/ui/Toast";
+import Toast from "@/components/ui/Toast";
+import type { ToastVariant } from "@/types/toast.types";
 
 const DeleteBtn = ({
   id,
@@ -17,7 +18,6 @@ const DeleteBtn = ({
   firstEndpoint: Endpoint | undefined;
 }) => {
   const deleteEndpointMutation = useDeleteEndpoint();
-
 
   const [openDialog, setOpenDialog] = useState(false);
 

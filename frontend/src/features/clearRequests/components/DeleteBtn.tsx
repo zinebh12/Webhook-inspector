@@ -1,7 +1,8 @@
 import { useClearHooks } from "../hooks/use-clear-requests.hook";
 import { useRequests } from "@/features/requests/hooks/use-requests.hook";
 
-import Toast, { ToastVariant } from "@/components/ui/Toast";
+import Toast from "@/components/ui/Toast";
+import type { ToastVariant } from "@/types/toast.types";
 
 import { useState } from "react";
 

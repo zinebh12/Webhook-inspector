@@ -4,7 +4,7 @@ import { useReplay } from "../hooks/use-replay.hook";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCirclePlay } from "@fortawesome/free-regular-svg-icons/faCirclePlay";
 
-import type { ToastVariant } from "@/components/ui/Toast";
+import type { ToastVariant } from "@/types/toast.types";
 
 import Toast from "@/components/ui/Toast";
 
