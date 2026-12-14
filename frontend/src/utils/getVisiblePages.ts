@@ -1,4 +1,4 @@
-import { WebhookRequests } from "@/types/requests.types";
+import type { WebhookRequests } from "@/types/requests.types";
 
 export const getVisiblePages = (
   requests: WebhookRequests | undefined,
