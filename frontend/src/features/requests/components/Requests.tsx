@@ -9,7 +9,7 @@ import { UseSearchContext } from "@/lib/search.context";
 import Pagination from "@/features/pagination/components/Pagination";
 import NoRequests from "@/components/ui/NoRequests";
 
-const Requests = ({ id }: { id: string | null }) => {
+const Requests = ({ id }: { id: string | undefined }) => {
   useNewRequestSocket(id);
   const [currentPage, setCurrentPage] = useState(1);
 

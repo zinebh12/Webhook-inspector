@@ -6,7 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { socket } from "@/lib/socket";
 import { WebhookRequest, WebhookRequests } from "@/types/requests.types";
 
-export const useNewRequestSocket = (endpointId: string | null) => {
+export const useNewRequestSocket = (endpointId: string | undefined) => {
   const queryClient = useQueryClient();
 
   useEffect(() => {
