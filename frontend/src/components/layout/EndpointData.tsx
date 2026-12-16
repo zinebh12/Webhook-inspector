@@ -2,7 +2,7 @@ import EndpointDetails from "@/features/endpoint/components/EndpointDetails";
 import { useEndpoint } from "@/features/endpoint/hooks/use-endpoint.hook";
 import Requests from "@/features/requests/components/Requests";
 
-const EndpointData = ({ endpointId }: { endpointId: string | null }) => {
+const EndpointData = ({ endpointId }: { endpointId: string | undefined }) => {
   const { data: endpoint } = useEndpoint(endpointId);
 
   return (

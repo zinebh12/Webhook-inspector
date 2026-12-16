@@ -67,7 +67,7 @@ describe("new request socket", () => {
   it("does not connect if endpoint ID is null", async () => {
     const { Wrapper } = createQueryWrapper();
 
-    renderHook(() => useNewRequestSocket(null), {
+    renderHook(() => useNewRequestSocket(undefined), {
       wrapper: Wrapper,
     });
 
