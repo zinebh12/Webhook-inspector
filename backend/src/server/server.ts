@@ -7,6 +7,6 @@ const port = 3001;
 const server = createServer(app);
 initSocket(server);
 
-server.listen(port, () => {
+server.listen(port, '0.0.0.0', () => {
   console.log(`Example app listening on port ${port}`);
 });
