@@ -1,4 +1,4 @@
-const API_BASE_URL = `http://localhost:3001/webhook/`;
+const API_BASE_URL = `/webhook/`;
 
 export const replay = async <T>(
   path: string,
