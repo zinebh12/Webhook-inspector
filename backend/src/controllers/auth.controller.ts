@@ -64,6 +64,8 @@ export const loginAuth = async (req: authRequest, res: Response) => {
     const token = jwt.sign({ userId: user.id }, JWT_SECRET, {
       expiresIn: '7d',
     });
+    console.log('LOGIN HANDLER REACHED');
+
     res.cookie('token', token, {
       httpOnly: true,
       secure: true,
@@ -72,6 +74,8 @@ export const loginAuth = async (req: authRequest, res: Response) => {
       path: '/',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+
+    console.log('COOKIE SET');
     return res.json({
       message: 'Login successful!',
       user: { id: user.id, email: user.email },
