@@ -68,6 +68,7 @@ export const loginAuth = async (req: authRequest, res: Response) => {
       httpOnly: true,
       secure: true,
       sameSite: 'none',
+      partitioned: true,
       path: '/',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -103,6 +104,7 @@ export const logout = (req: Request, res: Response) => {
     httpOnly: true,
     secure: true,
     sameSite: 'none',
+    partitioned: true,
     path: '/',
   });
   return res.json({
