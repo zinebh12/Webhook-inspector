@@ -142,7 +142,7 @@ export const clearRequests = async (req: authRequest, res: Response) => {
 
     await db.orm.public.WebhookRequest.where({
       endpointId: endpoint.id,
-    }).delete();
+    }).deleteAll();
 
     return res.status(204).json();
   } catch (error) {
