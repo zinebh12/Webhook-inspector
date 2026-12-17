@@ -273,7 +273,7 @@ describe('Clear all requests', () => {
     } as unknown as ReturnType<typeof db.orm.public.WebhookEndpoint.where>);
 
     mockGet.mockReturnValueOnce({
-      delete: jest.fn<() => Promise<typeof mockEndpoint>>().mockResolvedValue(mockEndpoint),
+      deleteAll: jest.fn<() => Promise<typeof mockEndpoint>>().mockResolvedValue(mockEndpoint),
     } as unknown as ReturnType<typeof db.orm.public.WebhookRequest.where>);
 
     const response = await request(app).delete(

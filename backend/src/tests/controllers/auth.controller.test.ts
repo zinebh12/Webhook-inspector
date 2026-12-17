@@ -214,7 +214,8 @@ describe('login auth', () => {
     expect(response.headers['set-cookie'][0]).toContain('token=');
     expect(response.headers['set-cookie'][0]).toContain('HttpOnly');
     expect(response.headers['set-cookie'][0]).toContain('Secure');
-    expect(response.headers['set-cookie'][0]).toContain('SameSite=Lax');
+    expect(response.headers['set-cookie'][0]).toContain('SameSite=None');
+    expect(response.headers['set-cookie'][0]).toContain('Partitioned');
   });
 
   it('catches errors and returns 500', async () => {
@@ -287,6 +288,7 @@ describe('logout', () => {
     expect(response.headers['set-cookie'][0]).toContain('Expires=');
     expect(response.headers['set-cookie'][0]).toContain('HttpOnly');
     expect(response.headers['set-cookie'][0]).toContain('Secure');
-    expect(response.headers['set-cookie'][0]).toContain('SameSite=Lax');
+    expect(response.headers['set-cookie'][0]).toContain('SameSite=None');
+    expect(response.headers['set-cookie'][0]).toContain('Partitioned');
   });
 });

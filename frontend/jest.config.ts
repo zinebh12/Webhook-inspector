@@ -15,6 +15,7 @@ const config: Config = {
     "^@/(.*)$": "<rootDir>/src/$1",
   },
 
+  setupFiles: ["<rootDir>/jest.setup.ts"],
   // Stop running tests after `n` failures
   // bail: 0,
 
