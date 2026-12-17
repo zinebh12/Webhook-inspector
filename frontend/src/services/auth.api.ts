@@ -1,5 +1,5 @@
 import type { RegisterData, LoginData } from "@/types/auth.types";
-const API_BASE_URL = `/api/auth`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/auth`;
 
 export const register = async <T>(
   path: string,

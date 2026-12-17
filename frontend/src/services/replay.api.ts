@@ -1,4 +1,4 @@
-const API_BASE_URL = `/webhook/`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/webhook/`;
 
 export const replay = async <T>(
   path: string,

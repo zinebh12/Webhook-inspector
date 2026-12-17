@@ -1,6 +1,6 @@
 import type { newEndpoint } from "@/types/endpoints.types";
 
-const API_BASE_URL = `/api/webhook/endpoints`;
+const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/webhook/endpoints`;
 
 export const getEndpoints = async <T>(path: string): Promise<T> => {
   const response = await fetch(`${API_BASE_URL}?${path}`, {
