@@ -21,6 +21,8 @@ const config: Config = {
       },
     ],
   },
+
+  setupFiles: ["<rootDir>/jest.setup.ts"],
   // The directory where Jest should store its cached dependency information
   // cacheDirectory: "C:\\Users\\DELL\\AppData\\Local\\Temp\\jest",
 
