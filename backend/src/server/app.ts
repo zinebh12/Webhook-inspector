@@ -11,6 +11,7 @@ import { limiter, replayLimiter } from '../middleware/rateLimiter.middleware';
 dotenv.config();
 
 const app: Express = express();
+app.set('trust proxy', 1);
 
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
