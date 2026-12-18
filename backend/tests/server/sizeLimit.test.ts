@@ -1,8 +1,8 @@
 import { describe, it, expect, jest } from '@jest/globals';
 import request from 'supertest';
-import app from '../../server/app';
+import app from '././../../src/server/app';
 
-jest.mock('../../prisma/db', () => ({
+jest.mock('././../../src/prisma/db', () => ({
   db: {
     orm: {
       public: {},

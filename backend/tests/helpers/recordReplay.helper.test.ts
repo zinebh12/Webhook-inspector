@@ -1,9 +1,9 @@
 import { describe, expect, it, jest } from '@jest/globals';
-import { record } from './../../helpers/recordReplayResult.helper';
-import type { SendResult } from './../../types/express';
-import { db } from './../../prisma/db';
+import { record } from './././../../src/helpers/recordReplayResult.helper';
+import type { SendResult } from './././../../src/types/express';
+import { db } from './././../../src/prisma/db';
 
-jest.mock('../../prisma/db', () => ({
+jest.mock('././../../src/prisma/db', () => ({
   db: {
     orm: {
       public: {

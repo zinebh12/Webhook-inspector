@@ -1,7 +1,7 @@
 import { describe, it, expect, jest } from '@jest/globals';
-import { replayLimiterConfig, limiterConfig } from '../../middleware/rateLimiter.middleware';
+import { replayLimiterConfig, limiterConfig } from '././../../src/middleware/rateLimiter.middleware';
 
-jest.mock('../../prisma/db', () => ({
+jest.mock('../../src/prisma/db', () => ({
   db: {
     orm: {
       public: {},

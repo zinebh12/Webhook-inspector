@@ -3,9 +3,9 @@ process.env.JWT_SECRET = 'test-secret';
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
 import request from 'supertest';
 import jwt from 'jsonwebtoken';
-import app from '../../server/app';
+import app from '../../src/server/app';
 
-jest.mock('../../prisma/db', () => ({
+jest.mock('../../src/prisma/db', () => ({
   db: {
     orm: {
       public: {},

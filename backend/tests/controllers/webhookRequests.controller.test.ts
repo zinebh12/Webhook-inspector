@@ -1,12 +1,12 @@
 import request from 'supertest';
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
-import { db } from '../../prisma/db';
-import app from '../../server/app';
-import type { authRequest } from '../../types/express';
+import { db } from '././../../src/prisma/db';
+import app from '././../../src/server/app';
+import type { authRequest } from '././../../src/types/express';
 import type { NextFunction, Response } from 'express';
 
 //mock middleware
-jest.mock('../../middleware/auth.middleware', () => ({
+jest.mock('././../../src/middleware/auth.middleware', () => ({
   authMiddleware: (req: authRequest, res: Response, next: NextFunction) => {
     req.userId = 'user-1';
     next();
@@ -14,7 +14,7 @@ jest.mock('../../middleware/auth.middleware', () => ({
 }));
 
 //io mock
-jest.mock('../../lib/socket', () => ({
+jest.mock('../../src/lib/socket', () => ({
   getIo: jest.fn(() => ({
     to: jest.fn(() => ({
       emit: jest.fn(),
@@ -23,7 +23,7 @@ jest.mock('../../lib/socket', () => ({
 }));
 
 //mock db
-jest.mock('../../prisma/db', () => ({
+jest.mock('../../src/prisma/db', () => ({
   db: {
     orm: {
       public: {

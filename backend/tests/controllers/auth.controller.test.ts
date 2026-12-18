@@ -8,16 +8,16 @@ jest.mock('argon2', () => ({
   },
 }));
 
-import type { authRequest } from '../../types/express';
+import type { authRequest } from '../../src/types/express';
 import type { Response, NextFunction } from 'express';
 import request from 'supertest';
 import { describe, it, expect, jest, beforeEach } from '@jest/globals';
-import { db } from '../../prisma/db';
-import app from '../../server/app';
+import { db } from '../../src/prisma/db';
+import app from '../../src/server/app';
 import argon2 from 'argon2';
 
 //mock middleware
-jest.mock('../../middleware/auth.middleware', () => ({
+jest.mock('../../src/middleware/auth.middleware', () => ({
   authMiddleware: (req: authRequest, res: Response, next: NextFunction) => {
     req.userId = 'user-1';
     next();
@@ -25,7 +25,7 @@ jest.mock('../../middleware/auth.middleware', () => ({
 }));
 
 //mock db
-jest.mock('../../prisma/db', () => ({
+jest.mock('../../src/prisma/db', () => ({
   db: {
     orm: {
       public: {

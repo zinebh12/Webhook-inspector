@@ -3,7 +3,7 @@ import { type AddressInfo } from 'node:net';
 import { io as ioc, type Socket as ClientSocket } from 'socket.io-client';
 import { Server, type Socket as ServerSocket } from 'socket.io';
 import { describe, it, expect, afterEach, beforeAll, afterAll, jest } from '@jest/globals';
-import { initSocket } from '../../lib/socket';
+import { initSocket } from '../../src/lib/socket';
 
 function waitFor(socket: ServerSocket | ClientSocket, event: string) {
   return new Promise((resolve) => {
@@ -90,7 +90,7 @@ describe('getIo()', () => {
   });
   it('throws if called before initSocket', async () => {
     jest.resetModules();
-    const { getIo } = await import('../../lib/socket');
+    const { getIo } = await import('../../src/lib/socket');
     expect(() => getIo()).toThrow('Socket.io not initialized. Call initSocket() first.');
   });
 });

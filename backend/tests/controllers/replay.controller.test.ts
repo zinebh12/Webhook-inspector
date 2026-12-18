@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, jest } from '@jest/globals';
-import app from '../../server/app';
+import app from '././../../src/server/app';
 import request from 'supertest';
-import { replayService } from '../../service/replay.service';
+import { replayService } from '././../../src/service/replay.service';
 
 //db mock
-jest.mock('../../prisma/db', () => ({
+jest.mock('././../../src/prisma/db', () => ({
   db: {},
 }));
 
-jest.mock('../../service/replay.service', () => ({
+jest.mock('../../src/service/replay.service', () => ({
   replayService: jest.fn(),
 }));
 

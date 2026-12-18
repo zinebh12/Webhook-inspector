@@ -1,18 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { reconstruct } from '../../helpers/reconstructRequest.helper';
-import { send } from '../../helpers/sendReplayRequest.helper';
-import { record } from '../../helpers/recordReplayResult.helper';
-import { replayService } from '../../service/replay.service';
+import { reconstruct } from '../../src/helpers/reconstructRequest.helper';
+import { send } from '../../src/helpers/sendReplayRequest.helper';
+import { record } from '../../src/helpers/recordReplayResult.helper';
+import { replayService } from '../../src/service/replay.service';
 import { describe, expect, it, jest } from '@jest/globals';
-import type { SendResult } from '../../types/express';
+import type { SendResult } from '../../src/types/express';
 
-jest.mock('../../helpers/reconstructRequest.helper', () => ({
+jest.mock('../../src/helpers/reconstructRequest.helper', () => ({
   reconstruct: jest.fn(),
 }));
-jest.mock('../../helpers/sendReplayRequest.helper', () => ({
+jest.mock('../../src/helpers/sendReplayRequest.helper', () => ({
   send: jest.fn(),
 }));
-jest.mock('../../helpers/recordReplayResult.helper', () => ({
+jest.mock('../../src/helpers/recordReplayResult.helper', () => ({
   record: jest.fn(),
 }));
 
