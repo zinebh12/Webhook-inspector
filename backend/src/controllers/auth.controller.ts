@@ -85,7 +85,7 @@ export const loginAuth = async (req: authRequest, res: Response) => {
       maxAge: 24 * 60 * 60 * 1000,
     });
     return res.json({
-      message: 'Login successful!',
+      message: 'Login successfull!',
       user: { id: user.id, email: user.email },
     });
   } catch (error) {
@@ -114,6 +114,6 @@ export const getCurrentUser = async (req: authRequest, res: Response) => {
 export const logout = (req: Request, res: Response) => {
   res.clearCookie('token', cookieOptions);
   return res.json({
-    message: 'Log out successful!',
+    message: 'Log out successfull!',
   });
 };
