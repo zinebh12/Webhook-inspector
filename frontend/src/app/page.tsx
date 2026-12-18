@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import logo from '../../public/logo.svg'
+import logo from "../../public/logo.svg";
+import dashboard from "../../public/dashboard.png";
 import Image from "next/image";
 import {
   faBolt,
@@ -47,30 +48,6 @@ const features = [
   },
 ];
 
-const requests = [
-  {
-    method: "POST",
-    path: "/hook/payment-events",
-    event: "payment.succeeded",
-    time: "Just now",
-    color: "text-status-success",
-  },
-  {
-    method: "POST",
-    path: "/hook/user-events",
-    event: "user.created",
-    time: "2 min ago",
-    color: "text-status-success",
-  },
-  {
-    method: "GET",
-    path: "/hook/payment-events",
-    event: "health.check",
-    time: "5 min ago",
-    color: "text-status-info",
-  },
-];
-
 const currentYear = new Date().getFullYear();
 
 export default function HomePage() {
@@ -83,7 +60,7 @@ export default function HomePage() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
           <Link href="/" className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center">
-              <Image src={logo} alt='Logo' />
+              <Image src={logo} alt="Logo" />
             </div>
             <span className="text-lg font-bold tracking-tight">
               Webhook<span className="text-text-pinkest">Inspector</span>
@@ -251,139 +228,12 @@ export default function HomePage() {
           </div>
 
           {/* Product mockup */}
-          <div className="relative mx-auto w-full max-w-xl" id="preview">
-            <div className="absolute -inset-6 rounded-3xl bg-button-primary/10 blur-3xl" />
-
-            <div className="relative overflow-hidden rounded-2xl border border-border-hover bg-content-background shadow-2xl shadow-black/40">
-              <div className="flex items-center justify-between border-b border-border-default bg-sidebar-background px-5 py-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-button-primary/15 text-button-primary">
-                    <FontAwesomeIcon icon={faBolt} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold">Request inspector</p>
-                    <p className="text-[10px] text-text-muted">
-                      Your workspace
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 rounded-full border border-status-success/20 bg-status-success/10 px-3 py-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-status-success" />
-                  <span className="text-[10px] font-semibold text-status-success">
-                    Active
-                  </span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-[115px_1fr] sm:grid-cols-[145px_1fr]">
-                <div className="border-r border-border-default bg-sidebar-background/60 p-3">
-                  <p className="mb-4 text-[9px] font-bold uppercase tracking-widest text-text-muted">
-                    Endpoints
-                  </p>
-                  <div className="mb-2 rounded-lg bg-nav-item-active px-2 py-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-status-success" />
-                      <span className="truncate text-[10px] font-medium text-nav-item-active-text">
-                        Payments
-                      </span>
-                    </div>
-                    <p className="mt-2 text-[9px] text-text-muted">
-                      12 requests
-                    </p>
-                  </div>
-                  <div className="rounded-lg px-2 py-3">
-                    <div className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-status-success" />
-                      <span className="truncate text-[10px] text-text-secondary">
-                        Users
-                      </span>
-                    </div>
-                    <p className="mt-2 text-[9px] text-text-muted">
-                      8 requests
-                    </p>
-                  </div>
-                  <div className="mt-3 border-t border-border-default pt-4">
-                    <p className="text-[9px] text-text-muted">+ New endpoint</p>
-                  </div>
-                </div>
-
-                <div className="min-w-0 p-3 sm:p-5">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div>
-                      <p className="text-sm font-semibold">Payments</p>
-                      <p className="mt-1 text-[9px] text-text-muted">
-                        Incoming requests
-                      </p>
-                    </div>
-                    <span className="rounded-md border border-border-default px-2 py-1 text-[9px] text-text-muted">
-                      All requests
-                    </span>
-                  </div>
-
-                  <div className="space-y-2">
-                    {requests.map((request, i) => (
-                      <div
-                        key={i}
-                        className={`rounded-lg border p-3 transition ${
-                          i === 0
-                            ? "border-border-hover bg-request-selected/50"
-                            : "border-border-default bg-request-background"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`text-[9px] font-bold ${request.color}`}
-                          >
-                            {request.method}
-                          </span>
-                          <span className="text-[9px] text-text-muted">
-                            {request.time}
-                          </span>
-                        </div>
-                        <p className="mt-2 truncate text-[10px] font-medium text-text-primary">
-                          {request.path}
-                        </p>
-                        <p className="mt-1 truncate text-[9px] text-text-muted">
-                          {request.event}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="border-t border-border-default bg-json-background p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-text-secondary">
-                    REQUEST BODY
-                  </span>
-                  <span className="text-[9px] text-status-success">JSON</span>
-                </div>
-                <div className="space-y-1 font-mono text-[10px] leading-5">
-                  <p className="text-text-secondary">{"{"}</p>
-                  <p className="pl-4">
-                    <span className="text-[#FF75BE]">{"event"}</span>
-                    <span className="text-text-secondary">: </span>
-                    <span className="text-status-success">
-                      {"payment.succeeded"}
-                    </span>
-                    ,
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#FF75BE]">{"amount"}</span>
-                    <span className="text-text-secondary">: </span>
-                    <span className="text-status-info">2999</span>,
-                  </p>
-                  <p className="pl-4">
-                    <span className="text-[#FF75BE]">{"currency"}</span>
-                    <span className="text-text-secondary">: </span>
-                    <span className="text-status-success">{"USD"}</span>
-                  </p>
-                  <p className="text-text-secondary">{"}"}</p>
-                </div>
-              </div>
-            </div>
-
+          <div className="relative h-full w-full">
+            <Image
+              src={dashboard}
+              alt="preview"
+              className="rounded-xl shadow-[0_0_15px_rgba(236,72,153,0.3)] object-cover object-left h-100 md:h-full"
+            />
             <div className="absolute -bottom-6 -left-5 hidden items-center gap-3 rounded-xl border border-border-default bg-card-background p-4 shadow-xl sm:flex">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-status-success/10 text-status-success">
                 <FontAwesomeIcon icon={faCheck} />
@@ -636,7 +486,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
           <Link href="/" className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center">
-              <Image src={logo} alt='Logo' />
+              <Image src={logo} alt="Logo" />
             </div>
             <span className="text-sm font-bold">
               Webhook<span className="text-text-pinkest">Inspector</span>
