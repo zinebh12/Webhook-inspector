@@ -1,20 +1,12 @@
 import { useLogout } from "../hook/use-logout.hook";
-import { useRouter } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 
 const LogoutButton = () => {
-  const router = useRouter();
-
   const logoutMutation = useLogout();
 
   const onLogout = () => {
-    logoutMutation.mutate(undefined, {
-      onSuccess() {
-        console.log("Logged out!");
-        router.push("/register");
-      },
-    });
+    logoutMutation.mutate();
   };
 
   return (
