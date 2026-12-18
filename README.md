@@ -45,7 +45,7 @@ Use it to:
 - 🔍 **Filtering, search & pagination** across captured requests
 - 🔁 **Replay / forward** a captured request to another URL
 - 🎛️ **Custom response per endpoint**: status code, body and delay
-- 📤 **Export** requests as JSON or cURL
+- 📤 **Export** requests as JSON
 - ✅ **Input validation** with Zod
 - 🛡️ **Clean handling** of invalid or inactive endpoints
 - 🐳 **Docker** setup and ⚙️ **GitHub Actions** workflows
