@@ -1,4 +1,8 @@
-import type { RegisterData, LoginData } from "@/types/auth.types";
+import type {
+  RegisterData,
+  LoginData,
+  RegisterError,
+} from "@/types/auth.types";
 const API_BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/api/auth`;
 
 export const register = async <T>(
@@ -15,7 +19,9 @@ export const register = async <T>(
   });
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.error || "Failed to register user");
+    const error = new Error(data.error) as RegisterError;
+    error.details = data.details;
+    throw error;
   }
   return data as T;
 };

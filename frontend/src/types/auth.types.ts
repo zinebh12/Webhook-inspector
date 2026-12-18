@@ -25,3 +25,10 @@ export interface SetErrors {
   password?: string;
   general?: string;
 }
+
+export type RegisterError = Error & {
+  details?: {
+    email?: string;
+    password?: string;
+  };
+};

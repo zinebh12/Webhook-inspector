@@ -7,10 +7,7 @@ import FormButton from "@/components/ui/FormButton";
 import FormHeader from "@/components/ui/FormHeader";
 import Input from "@/components/ui/Input";
 
-import type { SetErrors } from "@/types/auth.types";
-import { registerSchema } from "@/schema/auth.schema";
-
-import z from "zod";
+import type { SetErrors, RegisterError } from "@/types/auth.types";
 
 const RegisterForm = () => {
   const router = useRouter();
@@ -28,22 +25,43 @@ const RegisterForm = () => {
 
     setErrors({});
 
-    const result = registerSchema.safeParse(formData);
-
-    if (!result.success) {
-      const tree = z.treeifyError(result.error);
-
-      setErrors({
-        email: tree.properties?.email?.errors?.[0],
-        password: tree.properties?.password?.errors?.[0],
-      });
-
-      return;
-    }
-
     registerMutation.mutate(formData, {
       onSuccess() {
         router.push("/login");
+      },
+      onError(error) {
+        const apiError = error as RegisterError;
+        switch (error.message) {
+          case "User already exists":
+            setErrors({
+              email: "Email already exists!.",
+            });
+            break;
+
+          case "Validation failed":
+            if (apiError.details?.email) {
+              setErrors({
+                email: "Invalid email format",
+              });
+            }
+            if (apiError.details?.password) {
+              setErrors({
+                password: "Use a stronger password",
+              });
+            }
+            break;
+
+          case "Failed to register user":
+            setErrors({
+              general: "Something went wrong. Please try again later.",
+            });
+            break;
+
+          default:
+            setErrors({
+              general: "Unable to create your account. Please try again.",
+            });
+        }
       },
     });
   };
@@ -65,6 +83,9 @@ const RegisterForm = () => {
         <p className="text-sm text-slate-400">
           Start inspecting your webhooks in real time.
         </p>
+        {errors.general && (
+          <p className="text-sm text-red-600">{errors.general}</p>
+        )}
       </div>
 
       {/* Email */}

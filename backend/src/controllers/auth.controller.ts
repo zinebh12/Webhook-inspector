@@ -4,13 +4,28 @@ import jwt from 'jsonwebtoken';
 import type { Request, Response } from 'express';
 import { db } from '../prisma/db';
 import type { authRequest } from '../types/express';
+import z from 'zod';
+
+const isProduction = process.env.NODE_ENV === 'production';
+
+export const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? ('none' as const) : ('lax' as const),
+  path: '/',
+};
+
 export const registerAuth = async (req: authRequest, res: Response) => {
   try {
     const validatedData = registerSchema.safeParse(req.body);
     if (!validatedData.success) {
+      const tree = z.treeifyError(validatedData.error);
       return res.status(400).json({
         error: 'Validation failed',
-        details: validatedData.error.issues,
+        details: {
+          email: tree?.properties?.email?.errors?.[0],
+          password: tree.properties?.password?.errors?.[0],
+        },
       });
     }
     const { email, password } = validatedData.data;
@@ -65,12 +80,8 @@ export const loginAuth = async (req: authRequest, res: Response) => {
       expiresIn: '7d',
     });
     res.cookie('token', token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'none',
-      partitioned: true,
-      path: '/',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      ...cookieOptions,
+      maxAge: 24 * 60 * 60 * 1000,
     });
     return res.json({
       message: 'Login successful!',
@@ -100,13 +111,7 @@ export const getCurrentUser = async (req: authRequest, res: Response) => {
 };
 
 export const logout = (req: Request, res: Response) => {
-  res.clearCookie('token', {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'none',
-    partitioned: true,
-    path: '/',
-  });
+  res.clearCookie('token', cookieOptions);
   return res.json({
     message: 'Log out successful!',
   });
