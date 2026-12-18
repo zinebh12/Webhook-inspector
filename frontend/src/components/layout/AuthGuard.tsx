@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -9,26 +10,30 @@ type AuthGuardProps = {
   requireAuth: boolean;
 };
 
-export default function AuthGuard({ children, requireAuth }: AuthGuardProps) {
+export default function AuthGuard({
+  children,
+  requireAuth,
+}: AuthGuardProps) {
   const router = useRouter();
   const { data: user, isPending, isError } = useUser();
 
+  const shouldRedirect = requireAuth
+    ? isError || !user
+    : !!user;
+
   useEffect(() => {
-    if (isPending) return;
+    if (isPending || !shouldRedirect) return;
 
-    if (requireAuth && (isError || !user)) {
-      router.replace("/login");
-    }
+    router.replace(requireAuth ? "/" : "/dashboard");
+  }, [isPending, shouldRedirect, requireAuth, router]);
 
-    if (!requireAuth && user) {
-      router.replace("/dashboard");
-    }
-  }, [user, isPending, isError, requireAuth, router]);
-
-  if (isPending) return null;
-
-  if (requireAuth && (isError || !user)) return null;
-  if (!requireAuth && user) return null;
+  if (isPending || shouldRedirect) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-app-background">
+        <p className="text-text-secondary">Loading...</p>
+      </div>
+    );
+  }
 
   return children;
 }
