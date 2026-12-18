@@ -5,12 +5,33 @@ import { logout } from "@/services/auth.api";
 import { createQueryWrapper } from "../../lib/tanStack-provider-mock";
 import { mockAuthResponse } from "../../fixtures/user.fixture";
 import { mockEndpoints } from "../../fixtures/endpoint.fixture";
+import { useRouter } from "next/navigation";
 
 jest.mock("@/services/auth.api", () => ({
   logout: jest.fn(),
 }));
 
+jest.mock("next/navigation", () => ({
+  useRouter: jest.fn(),
+}));
+
+const mockReplace = jest.fn();
+const mockRefresh = jest.fn();
+
+jest.mocked(useRouter).mockReturnValue({
+  push: jest.fn(),
+  replace: mockReplace,
+  refresh: mockRefresh,
+  back: jest.fn(),
+  forward: jest.fn(),
+  prefetch: jest.fn(),
+  bfcacheId: "",
+});
+
 describe("logout", () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
   it("successfully logs the user out", async () => {
     const { Wrapper, queryClient } = createQueryWrapper();
 
@@ -28,6 +49,8 @@ describe("logout", () => {
     expect(logout).toHaveBeenCalledWith("/logout");
     expect(queryClient.getQueryData(["user"])).toBeUndefined();
     expect(queryClient.getQueryData(["endpoints"])).toBeUndefined();
+    expect(mockReplace).toHaveBeenCalledWith("/");
+    expect(mockRefresh).toHaveBeenCalled();
   });
 
   it("does not remove cached queries when logout fails", async () => {
@@ -46,6 +69,7 @@ describe("logout", () => {
 
     await expect(result.current.mutateAsync()).rejects.toThrow(error);
 
+    expect(mockReplace).not.toHaveBeenCalled();
     expect(queryClient.getQueryData(["user"])).toEqual(mockAuthResponse);
     expect(queryClient.getQueryData(["endpoints"])).toEqual(mockEndpoints);
   });
