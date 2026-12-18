@@ -22,23 +22,21 @@
 
 ## 📖 Table of Contents
 
-1. [About](#-about)
-2. [Features](#-features)
-3. [Tech Stack](#-tech-stack)
-4. [Architecture](#-architecture)
-5. [Project Structure](#-project-structure)
-6. [Getting Started](#-getting-started)
-7. [Environment Variables](#-environment-variables)
-8. [Running with Docker](#-running-with-docker)
-9. [API Reference](#-api-reference)
-10. [Usage Example](#-usage-example)
-11. [Data Model](#-data-model)
-12. [Testing](#-testing)
-13. [CI/CD](#-cicd)
-14. [Deployment](#-deployment)
-15. [Project Status](#-project-status)
-16. [Contributing](#-contributing)
-17. [Author](#-author)
+1. [About](-about)
+2. [Features](-features)
+3. [Tech Stack](-tech-stack)
+4. [Architecture](-architecture)
+5. [Project Structure](-project-structure)
+6. [Getting Started](-getting-started)
+7. [Environment Variables](-environment-variables)
+8. [Running with Docker](-running-with-docker)
+9. [API Reference](-api-reference)
+10. [Usage Example](-usage-example)
+11. [Data Model](-data-model)
+12. [Testing](-testing)
+13. [CI/CD](-cicd)
+14. [Deployment](-deployment)
+15. [Contributing](-contributing)
 
 ---
 
@@ -112,18 +110,47 @@ Use it to:
 
 ## 📁 Project Structure
 
-```
+```text
 Webhook-inspector/
+│
 ├── .github/
-│   └── workflows/     # CI/CD pipelines (GitHub Actions)
-├── backend/           # Express + Prisma + Zod API
-├── docker/            # Docker configuration
-├── frontend/          # Next.js app
+│   └── workflows/                 # GitHub Actions workflows
+│
+├── backend/
+│   ├── src/
+│   │   ├── controllers/           # Request controllers
+│   │   ├── services/              # Business logic
+│   │   ├── routes/                # API routes
+│   │   ├── middleware/            # Authentication and validation
+│   │   ├── lib/                   # Shared utilities and Socket.IO
+│   │   └── server/                # Express application and server
+│   │
+│   ├── tests/                     # Backend tests
+│   └── prisma/                    # Prisma configuration and contract
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/                   # Next.js App Router
+│   │   ├── components/            # Reusable UI components
+│   │   ├── features/              # Feature-specific components and logic
+│   │   ├── lib/                   # Shared libraries and providers
+│   │   ├── schema/                # Validation schemas
+│   │   ├── types/                 # TypeScript types
+│   │   ├── utils/                 # Utility functions
+│   │   ├── services/              # API communication
+│   │   └── proxy.ts               # Route protection and request handling
+│   │
+│   └── tests/                     # Frontend tests
+│
+├── docker/
+│   └── compose/
+│       ├── docker-compose.yml
+│       └── docker-compose.dev.yml
+│
 ├── .gitattributes
 ├── .gitignore
 └── README.md
 ```
-
 ---
 
 ## 🚀 Getting Started
