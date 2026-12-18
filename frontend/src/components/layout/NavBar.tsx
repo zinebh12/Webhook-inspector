@@ -15,7 +15,9 @@ export function Navbar() {
         <div className="flex items-center gap-2 shrink-0">
           <Image src={Logo} width={40} height={40} alt="logo" />
           <div>
-            <h1 className="font-bold text-lg md:text-sm">Hector</h1>
+            <span className="text-sm font-bold">
+              Webhook<span className="text-text-pinkest">Inspector</span>
+            </span>
             <p className="text-xs text-gray-400 whitespace-nowrap">
               Inspect and replay in real time
             </p>
