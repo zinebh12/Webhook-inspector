@@ -20,26 +20,6 @@
 
 ---
 
-## 📖 Table of Contents
-
-1. [About](-about)
-2. [Features](-features)
-3. [Tech Stack](-tech-stack)
-4. [Architecture](-architecture)
-5. [Project Structure](-project-structure)
-6. [Getting Started](-getting-started)
-7. [Environment Variables](-environment-variables)
-8. [Running with Docker](-running-with-docker)
-9. [API Reference](-api-reference)
-10. [Usage Example](-usage-example)
-11. [Data Model](-data-model)
-12. [Testing](-testing)
-13. [CI/CD](-cicd)
-14. [Deployment](-deployment)
-15. [Contributing](-contributing)
-
----
-
 ## 📌 About
 
 When integrating third-party services (payment providers, Git hosts, shipping APIs…), it's hard to know exactly what they send to your server. **Webhook Inspector** gives you a unique URL that captures every request sent to it and shows the full details in a clean dashboard, similar to RequestBin or webhook.site.
