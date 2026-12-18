@@ -69,7 +69,7 @@ const RegisterForm = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mx-auto flex w-full max-w-md h-full lg:h-screen flex-col gap-6 rounded-2xl p-8 text-white"
+      className="mx-auto flex justify-center w-full max-w-md h-full lg:h-screen flex-col gap-6 rounded-2xl p-8 lg:p-0 text-white"
     >
       {/* Logo and branding */}
       <FormHeader />
