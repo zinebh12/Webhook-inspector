@@ -3,9 +3,7 @@ import { faAnchorLock, faTerminal } from "@fortawesome/free-solid-svg-icons";
 
 const NoRequests = () => {
   return (
-    <div
-      className="flex flex-col items-center justify-center h-full p-6 text-center"
-    >
+    <div className="flex flex-col items-center justify-center h-full p-6 text-center">
       <div
         className="flex items-center justify-center
         h-16 w-16 rounded-2xl bg-pink-500/10
@@ -62,10 +60,7 @@ const NoRequests = () => {
       </div>
 
       <div className="flex items-center gap-2 mt-5">
-        <span
-          className="h-2 w-2 rounded-full
-          bg-pink-500 animate-pulse"
-        />
+        <span className="h-2 w-2 rounded-full bg-pink-500" />
         <span className="text-xs text-text-secondary">
           Waiting for incoming requests...
         </span>
